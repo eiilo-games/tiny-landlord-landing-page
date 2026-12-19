@@ -159,9 +159,15 @@ tools/build-art.sh --capture    # first re-render the Tycoon's Play screenshots 
   If the listing's shots change in number or content, update the
   `.shots` captions and alt texts, the JSON-LD `screenshot` list and the
   sitemap's `image:image` entries.
-- `img/social-tycoon.png`: the Tycoon's 1200x630 share card, the Play
-  feature graphic scaled to 630 px high and centre-cropped (smooth art, no
-  `-filter point`).
+- `img/social.png`, `img/social-idle.png`, `img/social-tycoon.png`: each
+  game's 1200x630 share card (`og:image`, the picture a chat or social app
+  shows with a link to that game's page), made from its Play feature
+  graphic (1024x500, smooth art, no `-filter point`). The Tycoon's and
+  Idle's are scaled to 630 px high and centre-cropped. The classic's two
+  request cards reach the sides and that crop cut into them, so it is
+  fitted to the width and its flat sky goes 44 px higher. Look at each
+  card after rebuilding: a feature graphic with something at its edges
+  needs the classic's treatment.
 - `img/google-play.png`: Google's official badge (270x80).
   `img/app-store.svg`: Apple's "Download on the App Store" badge (black,
   US-UK), unchanged from
@@ -181,16 +187,13 @@ throwaway save and trophy store, so the player's files are never touched.
       AdMob: `node tools/policy.mjs date <classic|tycoon|idle> <YYYY-MM-DD>`
       (see "Privacy policies" below). Before that, fix or accept the open
       points listed there.
-- [ ] Create the remaining 1200x630 PNG share cards and keep their
-      source: `img/social.png` (classic) and `img/social-idle.png`
-      (`img/social-tycoon.png` is done, by `tools/build-art.sh`). Each game's `store/general/feature_graphic.png`
-      (1024x500, smooth art) can be cropped with the playbook recipe, e.g.
-      `magick ../tiny-landlord-tycoon/store/general/feature_graphic.png -resize x630 -gravity center -crop 1200x630+0+0 +repage -strip img/social-tycoon.png`,
-      or crop a screenshot
-      (`magick shot.png -resize 1200x800 -gravity south -crop 1200x630+0+0 +repage -strip img/social.png`),
-      or build a designed card as `tools/og-card.html` + headless Chromium
-      (see `../../Shipped/cute-shooter-landing-page/README.md`). Keep the
-      command or HTML in this README.
+- [x] The three 1200x630 share cards (`img/social.png`,
+      `img/social-idle.png`, `img/social-tycoon.png`) are built by
+      `tools/build-art.sh` from each game's feature graphic (see "Art").
+      The classic's and Idle's were missing until 2026-12-19: both pages
+      named a file that returned 404, so their links were shared without a
+      picture. After a deploy that changes a card, re-scrape the page in
+      Facebook's Sharing Debugger.
 - [ ] Screenshots on the classic and Idle pages once their store
       screenshots are final, the Tycoon's way (`.shots` strip,
       `lightbox.js`, JSON-LD `screenshot`, sitemap `image:image`).
