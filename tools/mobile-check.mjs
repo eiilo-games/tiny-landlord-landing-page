@@ -39,7 +39,7 @@ for (const width of widths) {
 			scroll: document.documentElement.scrollWidth,
 			screen: window.innerWidth,
 			broken: [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute("src")),
-			small: [...document.querySelectorAll(".games a, header a, .play-badge, .get, .fam, footer a")]
+			small: [...document.querySelectorAll(".games a, header a, .store-badge, .get, .fam, footer a")]
 				.filter(e => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 44)
 				.map(e => `${e.textContent.trim() || e.className} (${Math.round(e.getBoundingClientRect().height)} px)`),
 		}));

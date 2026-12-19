@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 	<url>
 		<loc>https://tiny-landlord.com/</loc>
-		<lastmod>2026-11-14</lastmod>
+		<lastmod>2026-12-19</lastmod>
 		<image:image><image:loc>https://tiny-landlord.com/img/social.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/classic-icon-512.png</image:loc></image:image>
 	</url>
@@ -16,7 +16,7 @@
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/tycoon/</loc>
-		<lastmod>2026-11-14</lastmod>
+		<lastmod>2026-12-19</lastmod>
 		<image:image><image:loc>https://tiny-landlord.com/img/social-tycoon.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/tycoon-icon-512.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/tycoon-shot-1.webp</image:loc></image:image>
@@ -37,7 +37,7 @@
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/idle/</loc>
-		<lastmod>2026-11-14</lastmod>
+		<lastmod>2026-12-19</lastmod>
 		<image:image><image:loc>https://tiny-landlord.com/img/social-idle.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/idle-icon-512.png</image:loc></image:image>
 	</url>

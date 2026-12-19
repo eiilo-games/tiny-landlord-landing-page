@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiny Landlord: a weird apartment-building sim for Android</title>
-<meta name="description" content="Run a weird apartment building one swipe at a time. The ghost in 3B wants the rent lowered — allow? A text-based simulation by eiilo games, free on Google Play.">
+<title>Tiny Landlord: a weird apartment-building sim for Android and iPhone</title>
+<meta name="description" content="Run a weird apartment building one swipe at a time. The ghost in 3B wants the rent lowered — allow? A text-based simulation by eiilo games, free on the App Store and Google Play.">
 <link rel="canonical" href="https://tiny-landlord.com/">
+<meta name="apple-itunes-app" content="app-id=6840363268">
 <meta name="theme-color" content="#221c2e">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/classic-icon-32.png">
 <link rel="apple-touch-icon" href="/img/classic-icon-180.png">
 <meta property="og:title" content="Tiny Landlord">
-<meta property="og:description" content="Run a weird apartment building one swipe at a time. Free on Android.">
+<meta property="og:description" content="Run a weird apartment building one swipe at a time. Free on Android, iPhone and iPad.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tiny-landlord.com/">
 <meta property="og:site_name" content="Tiny Landlord">
@@ -21,7 +22,7 @@
 <meta property="og:image:alt" content="Tiny Landlord: a request card from the ghost in apartment 3B.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tiny Landlord">
-<meta name="twitter:description" content="Run a weird apartment building one swipe at a time. Free on Android.">
+<meta name="twitter:description" content="Run a weird apartment building one swipe at a time. Free on Android, iPhone and iPad.">
 <meta name="twitter:image" content="https://tiny-landlord.com/img/social.png">
 <script type="application/ld+json">
 {
@@ -32,7 +33,7 @@
 			"@id": "https://tiny-landlord.com/#website",
 			"url": "https://tiny-landlord.com/",
 			"name": "Tiny Landlord",
-			"description": "Tiny Landlord, Tiny Landlord: Tycoon and Tiny Landlord: Idle, Android games by eiilo games.",
+			"description": "Tiny Landlord, Tiny Landlord: Tycoon and Tiny Landlord: Idle, games for Android, iPhone and iPad by eiilo games.",
 			"publisher": { "@id": "https://tiny-landlord.com/#eiilo" }
 		},
 		{
@@ -48,11 +49,14 @@
 			"url": "https://tiny-landlord.com/",
 			"description": "A text-based simulation. Run a weird apartment building through short swipe decisions: keep the cash, the happiness, the reputation and the weirdness in balance, and survive as many days as you can.",
 			"genre": ["Simulation", "Card"],
-			"gamePlatform": "Android",
-			"operatingSystem": "Android",
+			"gamePlatform": ["Android", "iOS"],
+			"operatingSystem": "Android, iOS",
 			"applicationCategory": "GameApplication",
 			"image": "https://tiny-landlord.com/img/classic-icon-512.png",
-			"installUrl": "https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord",
+			"installUrl": [
+				"https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord",
+				"https://apps.apple.com/app/tiny-landlord/id6840363268"
+			],
 			"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
 			"author": { "@id": "https://tiny-landlord.com/#eiilo" },
 			"publisher": { "@id": "https://tiny-landlord.com/#eiilo" }
@@ -85,7 +89,7 @@
 			<a href="/privacy/">Privacy</a>
 			<a href="/terms/">Terms</a>
 		</nav>
-		<a class="get" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><span class="long">Get it on Google Play</span><span class="short">Install</span></a>
+		<a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><span class="long">Get the game</span><span class="short">Install</span></a>
 	</div>
 </header>
 
@@ -93,7 +97,7 @@
 <section class="hero" id="top-of-page">
 	<div class="inner">
 		<img class="icon" src="/img/classic-icon-180.png" alt="" width="96" height="96">
-		<p class="kicker">Out now on Android</p>
+		<p class="kicker">Out now on iOS and Android</p>
 		<h1>Tiny Landlord</h1>
 		<p class="lede">Run a weird apartment building one swipe at a time. Every tenant wants something. Every answer costs you somewhere else.</p>
 		<div class="card" role="img" aria-label="A sample request card: the ghost in 3B wants the rent lowered. Swipe left to refuse, right to allow.">
@@ -102,7 +106,10 @@
 			<p class="ask">&ldquo;I have haunted this unit since 1974. I feel that entitles me to a modest discount.&rdquo;</p>
 			<p class="swipes"><span class="no">&larr; Refuse</span> <span class="yes">Allow &rarr;</span></p>
 		</div>
-		<p class="cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80"></a></p>
+		<div class="stores" id="get">
+			<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40"></a>
+			<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80"></a>
+		</div>
 		<p class="fine">Free, by eiilo games. Contains ads and optional in-app purchases.</p>
 	</div>
 </section>
@@ -130,20 +137,23 @@
 <section class="section" id="about">
 	<div class="inner">
 		<h2>About</h2>
-		<p>Tiny Landlord is made by eiilo, a small independent studio, in Godot. It is free on Google Play, with ads and optional in-app purchases, and a days-survived leaderboard and achievements through Google Play Games. How the app handles data is in its <a href="/privacy/">privacy policy</a>.</p>
+		<p>Tiny Landlord is made by eiilo, a small independent studio, in Godot. It is free on the App Store and Google Play, with ads and optional in-app purchases, and a days-survived leaderboard and achievements through Game Center on iPhone and iPad and Google Play Games on Android. How the app handles data is in its <a href="/privacy/">privacy policy</a>.</p>
 		<p>Want to suggest a tenant? Write to <a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>.</p>
-		<p><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80" loading="lazy"></a></p>
+		<div class="stores">
+			<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40" loading="lazy"></a>
+			<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80" loading="lazy"></a>
+		</div>
 	</div>
 </section>
 
 <section class="section alt" id="games">
 	<div class="inner">
 		<h2>The Tiny Landlord games</h2>
-		<p>Same building, same tenants, three ways to be their landlord. The ghost in 3B is in all of them. All three are free on Google Play.</p>
+		<p>Same building, same tenants, three ways to be their landlord. The ghost in 3B is in all of them. All three are free on the App Store and Google Play.</p>
 		<ul class="family">
-			<li><a class="fam" href="#game" aria-current="page"><img src="/img/classic-icon-180.png" alt="" width="56" height="56"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small><span class="here">You are here</span></span></a><a class="get" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord on Google Play">Get it</a></li>
-			<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon on Google Play">Get it</a></li>
-			<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle on Google Play">Get it</a></li>
+			<li><a class="fam" href="#game" aria-current="page"><img src="/img/classic-icon-180.png" alt="" width="56" height="56"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small><span class="here">You are here</span></span></a><a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
+			<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="/tycoon/#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
+			<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="/idle/#get" data-ios="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle">Get it</a></li>
 		</ul>
 	</div>
 </section>
@@ -177,6 +187,14 @@
 				</ul>
 			</div>
 			<div>
+				<p class="foot-h">Get them on the App Store</p>
+				<ul class="foot-get">
+					<li><a class="get" href="https://apps.apple.com/app/tiny-landlord/id6840363268" aria-label="Download Tiny Landlord on the App Store">Tiny Landlord</a></li>
+					<li><a class="get" href="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" aria-label="Download Tiny Landlord: Tycoon on the App Store">Tycoon</a></li>
+					<li><a class="get" href="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" aria-label="Download Tiny Landlord: Idle on the App Store">Idle</a></li>
+				</ul>
+			</div>
+			<div>
 				<p class="foot-h">Get them on Google Play</p>
 				<ul class="foot-get">
 					<li><a class="get" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord on Google Play">Tiny Landlord</a></li>
@@ -189,7 +207,7 @@
 				<a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>
 			</div>
 		</div>
-		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
 	</div>
 </footer>
 </body>

@@ -108,7 +108,7 @@ html { scroll-padding-top: calc(var(--header-h, 6.5rem) + 0.5rem); }
 	align-items: center;
 	column-gap: 1rem;
 }
-/* One row once brand, every section link and the Play button fit. */
+/* One row once brand, every section link and the download button fit. */
 @media (min-width: 76rem) {
 	.top .inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav get"; }
 }
@@ -154,7 +154,10 @@ html { scroll-padding-top: calc(var(--header-h, 6.5rem) + 0.5rem); }
 .sections a:hover { color: var(--ink); }
 .sections a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 
-/* The header's small Google Play button (released games) */
+/* The small download button: in the header, on each card of the family
+   list and in the footer. One that carries data-ios and data-android opens
+   the visitor's own store on a phone or tablet (nav.js); elsewhere it
+   leads to the two store badges in the game's hero (#get). */
 .get {
 	display: inline-flex;
 	align-items: center;
@@ -331,6 +334,11 @@ footer .inner {
 	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
 	gap: 1.5rem 2rem;
 }
+/* Six blocks: three a row keeps the two stores' lists side by side, under
+   the games, the policies and the terms. */
+@media (min-width: 48rem) {
+	.foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .foot-h {
 	font-family: "Courier New", Courier, monospace;
 	font-weight: 700;
@@ -485,10 +493,22 @@ code {
 	margin-top: 0.3rem;
 }
 
-/* The official Google Play badge (img/google-play.png, from mooddude.app) */
-.play-badge { display: inline-block; line-height: 0; border-radius: 8px; }
-.play-badge img { height: 54px; width: auto; }
-.hero .play-badge img { height: 62px; }
+/* Store badges: the stores' own artwork, unaltered (img/app-store.svg is
+   Apple's, img/google-play.png is Google's). Both stores' rules: the same
+   height for each, the App Store badge first, and clear space around it of a
+   quarter of its height. The pair shrinks together to stay on one row (6.4 =
+   the two badges' width-to-height ratios added up), down to a 44px tap
+   target; below that they stack. */
+.stores { display: flex; flex-wrap: wrap; gap: 16px; margin: 1rem 0 0; container-type: inline-size; }
+.store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+.store-badge img { height: 48px; width: auto; }
+.hero .stores { justify-content: center; margin: 0; }
+/* A "Get" button lands here with the game's name still on screen above. */
+#get { scroll-margin-top: 30vh; }
+@supports (height: 1cqi) {
+	.store-badge img { height: clamp(44px, calc((100cqi - 16px) / 6.4), 54px); }
+	.hero .store-badge img { height: clamp(44px, calc((100cqi - 16px) / 6.4), 62px); }
+}
 
 /* Released game's hero: the pitch beside a real screenshot */
 .hero.split .inner {
@@ -502,8 +522,8 @@ code {
 	.hero.split .inner { grid-template-columns: minmax(0, 1fr) auto; }
 	.hero.split .icon { margin-left: 0; }
 	.hero.split .lede { margin-left: 0; }
+	.hero.split .stores { justify-content: flex-start; }
 }
-.hero .cta { margin: 0; }
 .hero-shot {
 	justify-self: center;
 	width: min(15rem, 66vw);

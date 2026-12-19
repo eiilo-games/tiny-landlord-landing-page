@@ -1,15 +1,15 @@
 # Tiny Landlord — website
 
-The one site for the whole Tiny Landlord family, three Android games by
-eiilo games. **All three games are presented as released** (since
-2026-10-29): "Out now on Android", a Google Play badge in each hero and
-About section, a "Get it on Google Play" button in each header and a
-"Get it" button on each family-list card, and download buttons for all
-three in the footer. The Tycoon page also has screenshots with a
-full-screen viewer. One privacy policy per app for Google Play and AdMob
-(each covers its in-app purchases), and one terms and conditions page per
-app. No playable port. Each Play link
-404s until that app reaches production, which is expected (playbook §11).
+The one site for the whole Tiny Landlord family, three games by eiilo
+games for Android, iPhone and iPad. **All three games are presented as
+released** (on Google Play since 2026-10-29, on the App Store since
+2026-12-13): "Out now on iOS and Android", the two store badges in each
+hero and About section, one download button in each header and on each
+family-list card, and a download list per store in the footer (see "Store
+links"). The Tycoon page also has screenshots with a full-screen viewer.
+One privacy policy per app for Google Play, the App Store and AdMob (each
+covers its in-app purchases), and one terms and conditions page per app.
+No playable port.
 
 Plain static files, no build step, no third-party requests.
 
@@ -42,17 +42,61 @@ not a new domain or a `<game>.tiny-landlord.com` subdomain.
    page and `aria-current="true"` on its policy and its terms.
 2. **Page header** (`<header class="top">`, sticky): the game's brand, the
    page's section links (`<nav class="sections">`, in-page `#anchors` plus
-   Privacy and Terms) and the game's small `.get` Google Play button (on its
-   page, its policy and its terms). On phones the section links are one row that scrolls sideways.
+   Privacy and Terms) and the game's small `.get` download button (on its
+   page, its policy and its terms; see "Store links"). On phones the section links are one row that scrolls sideways.
    `nav.js` keeps anchors below the sticky header (`--header-h`) and marks
    the section being read (`aria-current="location"`).
 3. **Footer** (dark): the games, the three privacy policies, the three
    terms pages, a download
-   button per game, contact, "Back to the top" (`#top`) and Google's trademark line (required
-   next to the badge).
+   button per game for each store (the App Store's list first), contact,
+   "Back to the top" (`#top`) and the two stores' trademark lines (required
+   with the badges). Six blocks, three a row on a wide screen.
 
 A new page or game copies all three from an existing page. A new section
 on a game page gets a link in its header's `.sections`.
+
+## Store links
+
+| Game | App Store | Google Play |
+|---|---|---|
+| Tiny Landlord | `https://apps.apple.com/app/tiny-landlord/id6840363268` | `com.eiilo.games.tinylandlord` |
+| Tiny Landlord: Tycoon | `https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368` | `com.eiilo.games.tinylandlord.tycoon` |
+| Tiny Landlord: Idle | `https://apps.apple.com/app/tiny-landlord-idle/id6840363431` | `com.eiilo.games.tinylandlord.idle` |
+
+The App Store links carry no country code, so Apple sends each visitor to
+their own storefront. To check an app is live (the store page itself
+answers 429 to `curl`):
+`curl -s "https://itunes.apple.com/lookup?id=6840363268&country=us"`.
+
+Where they are on a page:
+
+- **The two badges** (`.stores`, hero and About of each game page): the
+  stores' own artwork, unaltered, `img/app-store.svg` and
+  `img/google-play.png`. The stores' rules, which `style.css` ("Store
+  badges") follows: both badges the same height, the App Store badge
+  first, clear space of a quarter of the badge height around it, never
+  under 40 px tall. The pair shrinks together to stay on one row and
+  stacks on a 320 px screen. The hero's pair is `id="get"`.
+- **One download button** (`.get`) in each header and on each family-list
+  card: "Get the game" / "Install" / "Get it". There is room for one
+  button there, so it carries both addresses (`data-ios`, `data-android`)
+  and `nav.js` points it at the visitor's own store on an iPhone, an iPad
+  or an Android device. On a computer, and without JavaScript, it keeps
+  its `href`: the game page's `#get`, where the two badges are.
+- **The footer** has a plain list per store.
+- **A Smart App Banner** on each game page
+  (`<meta name="apple-itunes-app" content="app-id=…">`): Safari on iPhone
+  and iPad shows its own bar for that page's game.
+
+Both builds have the same ads, purchases, leaderboards and achievements
+(Game Center on iPhone and iPad, Google Play Games on Android). One
+difference is on the site: the Tycoon's home-screen icon dresses up for
+the seasons on Android only. Reread each game's README for "Android only"
+before writing that something is in the game.
+
+The live policy and terms pages carry the same header and footer, so a
+change to those is made on them too. Their archived versions
+(`<date>.html`) are never touched.
 - **One `app-ads.txt` at the root serves all three apps** (same AdMob
   publisher). AdMob reads it from the developer website's root, so all
   three Play listings use `https://tiny-landlord.com` as the website.
@@ -74,9 +118,9 @@ tycoon/terms/index.html     Tycoon terms, served at /tycoon/terms/
 idle/terms/index.html       Idle terms, served at /idle/terms/
 404.html                    not-found page (noindex), lists the three games
 style.css                   one stylesheet for every page
-nav.js                      sticky-header anchor offset and the section highlight (every page)
+nav.js                      store links for the visitor's device, sticky-header anchor offset and the section highlight (every page)
 lightbox.js                 screenshot viewer, copied from mooddude.app: each .shots link opens a swipeable full-screen carousel
-img/                        per-game icons, the Tycoon's screenshots and share card, google-play.png (see "Art" below)
+img/                        per-game icons, the Tycoon's screenshots and share card, the two store badges (see "Art" below)
 tools/build-art.sh          rebuilds the game images from the game repos (--capture re-renders the Tycoon's first)
 tools/mobile-check.mjs      the playbook §11 phone check on all ten pages
 tools/policy.mjs            privacy policy versions: list, date (first publication), new, check
@@ -118,8 +162,11 @@ tools/build-art.sh --capture    # first re-render the Tycoon's Play screenshots 
 - `img/social-tycoon.png`: the Tycoon's 1200x630 share card, the Play
   feature graphic scaled to 630 px high and centre-cropped (smooth art, no
   `-filter point`).
-- `img/google-play.png`: Google's official badge (270x80), copied from
-  mooddude.app. Google's trademark line is in every footer.
+- `img/google-play.png`: Google's official badge (270x80).
+  `img/app-store.svg`: Apple's "Download on the App Store" badge (black,
+  US-UK), unchanged from
+  `https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg`.
+  Both stores' trademark lines are in every footer.
 
 Run the game capture with nothing else needing the display; it uses a
 throwaway save and trophy store, so the player's files are never touched.

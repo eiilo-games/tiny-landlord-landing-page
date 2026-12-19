@@ -1,3 +1,17 @@
+// Store links. A link that carries data-ios and data-android goes to the
+// visitor's own store on a phone or tablet: the App Store on iPhone and
+// iPad, Google Play on Android. Anywhere else, and without JavaScript, it
+// keeps its href, which leads to the two store badges on the game's page.
+// The browser's name for the device is read here and goes nowhere.
+(() => {
+	const ua = navigator.userAgent;
+	// Safari on an iPad calls itself a Mac; a Mac has no touch screen.
+	const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+	const os = /Android/.test(ua) ? "android" : ios ? "ios" : "";
+	if (!os) return;
+	for (const a of document.querySelectorAll(`a[data-${os}]`)) a.href = a.dataset[os];
+})();
+
 // Page navigation. Keeps the sticky header's height in --header-h, so links
 // to a section land below the header, and marks the section being read in
 // the header's section links (aria-current="location"), scrolling that link
