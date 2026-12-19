@@ -1,19 +1,80 @@
-/* Tiny Landlord — one stylesheet for every page.
-   Mobile first (playbook §11): no horizontal scroll at 320 px, clamp()
-   font sizes, wrapping allowed everywhere, tap targets >= 44 px. */
+/* Tiny Landlord — "Brick & Butter": the game's own skin, one stylesheet for
+   every page. Butter panels, cocoa outlines, a brick building, honey buttons.
+   Mobile first: no sideways scroll at 320 px, tap targets >= 44 px.
+
+   Rules of the look:
+   - one outline weight (--line) in cocoa, on everything that is a surface;
+   - one shadow: a solid cocoa edge under things you can press or grab;
+   - Kenney Future for titles, names and buttons, Atkinson for reading;
+   - the four stat colours only on the needles. Honey is also "press me". */
+
+@font-face {
+	font-family: "Kenney Future";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(/fonts/kenney-future.woff2) format("woff2");
+}
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(/fonts/atkinson-400.woff2) format("woff2");
+}
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url(/fonts/atkinson-700.woff2) format("woff2");
+}
+
+/* A needle's level, 0 to 100: registered so a medallion can ease to it. */
+@property --v {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 50;
+}
 
 :root {
-	--paper: #f6f1e7;
-	--ink: #2b2420;
-	--ink-soft: #5c524a;
-	--card: #fffdf7;
-	--line: #e3d9c8;
-	--accent: #2f7d5a;
-	--accent-ink: #ffffff;
-	--no: #b4543e;
-	--night: #221c2e;
-	--night-ink: #f3eee2;
-	--live: #5cc192;           /* the accent, bright enough for the night bar */
+	--sky: #f6e8d6;
+	--butter: #fbeed3;
+	--milk: #fffdf6;
+	--cocoa: #5c4238;
+	--cocoa-deep: #4a342c;
+	--cocoa-soft: #7a5f52;      /* secondary text, 5:1 on butter */
+	--brick: #e07a5f;
+	--brick-deep: #c9654d;
+	--brick-ink: #a9452f;       /* brick red that small text can use */
+	--honey: #e9b44c;
+	--honey-deep: #c8922e;
+	--ground: #ead8c2;
+	--cash: #e9b44c;
+	--happy: #f2789f;
+	--rep: #7fb069;
+	--weird: #9a7bd0;
+	--lit: #f3d89b;             /* a lit window */
+
+	--line: 3px;
+	--edge: 0 4px 0 var(--cocoa);
+	--r-panel: 1.4rem;
+	--r-btn: 0.9rem;
+	--gutter: clamp(1rem, 4vw, 2.5rem);
+	--title: "Kenney Future", "Atkinson Hyperlegible", system-ui, sans-serif;
+	--text: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* Icons of the four needles, as on the game's medallions. */
+	--i-cash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23fffdf6' stroke='%235c4238' stroke-width='2'/%3E%3Cpath d='M14.6 9.6c-.5-.9-1.4-1.4-2.6-1.4-1.4 0-2.4.7-2.4 1.8 0 2.6 5.1 1.2 5.1 4 0 1.1-1.1 1.9-2.6 1.9-1.3 0-2.3-.6-2.8-1.6M12 6.5v11' fill='none' stroke='%235c4238' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+	--i-happy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-8-4.7-8-10.2C4 7 6 5 8.3 5c1.5 0 2.9.8 3.7 2.1C12.8 5.8 14.2 5 15.7 5 18 5 20 7 20 9.8 20 15.3 12 20 12 20z' fill='%23fffdf6' stroke='%235c4238' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+	--i-rep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.7l-5.4 3 1.2-5.9L3.4 9.7l6-.7z' fill='%23fffdf6' stroke='%235c4238' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+	--i-weird: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 12S6 6 12 6s9.5 6 9.5 6S18 18 12 18 2.5 12 2.5 12z' fill='%23fffdf6' stroke='%235c4238' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='2.8' fill='%235c4238'/%3E%3C/svg%3E");
+	--i-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 11.5L12 5l8 6.5V20H4z' fill='%23fffdf6' stroke='%235c4238' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 20v-5h4v5' fill='none' stroke='%235c4238' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+	/* The wall: a course of bricks, and a pair of windows two floors high
+	   (one lit, one dark, swapped on the floor below). */
+	--bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 1h32M0 17h32M1 0v16M17 16v16' stroke='%23e98f76' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+	--windows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 152'%3E%3Cg fill='%235c4238'%3E%3Crect x='13' y='14' width='34' height='46' rx='1.5'/%3E%3Crect x='73' y='14' width='34' height='46' rx='1.5'/%3E%3Crect x='13' y='90' width='34' height='46' rx='1.5'/%3E%3Crect x='73' y='90' width='34' height='46' rx='1.5'/%3E%3C/g%3E%3Cg fill='%23f3d89b'%3E%3Cpath d='M16.5 17.5H29V36H16.5zM31 17.5h12.5V36H31zM16.5 38H29v18.5H16.5zM31 38h12.5v18.5H31z'/%3E%3Cpath d='M76.5 93.5H89V112H76.5zM91 93.5h12.5V112H91zM76.5 114H89v18.5H76.5zM91 114h12.5v18.5H91z'/%3E%3C/g%3E%3Cg fill='%234a342c'%3E%3Cpath d='M76.5 17.5H89V36H76.5zM91 17.5h12.5V36H91zM76.5 38H89v18.5H76.5zM91 38h12.5v18.5H91z'/%3E%3Cpath d='M16.5 93.5H29V112H16.5zM31 93.5h12.5V112H31zM16.5 114H29v18.5H16.5zM31 114h12.5v18.5H31z'/%3E%3C/g%3E%3Cg fill='%23f0a58e'%3E%3Crect x='10' y='61' width='40' height='4'/%3E%3Crect x='70' y='61' width='40' height='4'/%3E%3Crect x='10' y='137' width='40' height='4'/%3E%3Crect x='70' y='137' width='40' height='4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -22,114 +83,135 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
 	margin: 0;
-	background: var(--paper);
-	color: var(--ink);
-	font: 400 clamp(1rem, 0.95rem + 0.4vw, 1.125rem)/1.6 Georgia, "Times New Roman", serif;
+	background: var(--sky);
+	color: var(--cocoa);
+	font: 400 clamp(1.0625rem, 1rem + 0.3vw, 1.125rem)/1.55 var(--text);
 	overflow-wrap: anywhere;
 }
+
+img { max-width: 100%; }
+
+a { color: var(--brick-ink); text-underline-offset: 0.15em; }
+a:hover { color: var(--cocoa-deep); }
+
+:focus-visible { outline: 3px solid var(--cocoa-deep); outline-offset: 3px; border-radius: 6px; }
 
 .skip {
 	position: absolute;
 	left: -200vw;
 	top: 0;
-	background: var(--ink);
-	color: var(--paper);
+	background: var(--cocoa-deep);
+	color: var(--milk);
 	padding: 0.75rem 1rem;
 }
 .skip:focus { left: 0; z-index: 10; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-a { color: var(--accent); }
-
-/* Anchors land below the sticky header (nav.js measures it; 6.5rem without JS). */
-html { scroll-padding-top: calc(var(--header-h, 6.5rem) + 0.5rem); }
+/* Anchors land below the sticky header (nav.js measures it; 7rem without JS). */
+html { scroll-padding-top: calc(var(--header-h, 7rem) + 0.75rem); }
 @media (prefers-reduced-motion: no-preference) {
 	html { scroll-behavior: smooth; }
 }
 
-/* The games bar: the three games on every page, the current one marked */
-.games {
-	background: var(--night);
-	color: var(--night-ink);
-	padding: 0 clamp(0.5rem, 3vw, 2.5rem);
-	font-family: "Courier New", Courier, monospace;
+/* Titles: the game's display face. It is wide and has one case. */
+h1, h2, h3, .title {
+	font-family: var(--title);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1.3;
+	overflow-wrap: break-word;
 }
+h2 {
+	font-size: clamp(1.05rem, 0.85rem + 1.4vw, 1.45rem);
+	margin: 0 0 1rem;
+}
+h3 { font-size: 0.85rem; margin: 0 0 0.3rem; }
+p { margin: 0 0 1rem; }
+
+/* ---- The games bar: the game's tab bar, one tab per game ---------------- */
+.games { padding: 0.6rem var(--gutter) calc(0.6rem + 4px); }
 .games ul {
 	list-style: none;
 	margin: 0 auto;
 	padding: 0;
-	max-width: 72rem;
-	display: flex;
-	gap: 0.25rem;
-}
-.games li { flex: 1 1 0; min-width: 0; }
-@media (min-width: 40rem) {
-	.games li { flex: 0 1 auto; }
+	max-width: 70rem;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
 }
 .games a {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5rem;
-	min-height: 44px;
-	padding: 0.4rem 0.75rem;
-	color: #d8d2e6;
+	gap: 0.3rem;
+	height: 100%;
+	min-height: 3.75rem;
+	padding: 0.4rem 0.25rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-btn);
+	box-shadow: var(--edge);
+	color: var(--cocoa);
+	font: 400 0.6rem/1.25 var(--title);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	text-decoration: none;
-	font-size: 0.9rem;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	border-bottom: 3px solid transparent;
-	line-height: 1.15;
 	text-align: center;
 }
-.games a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
-.games a[aria-current] { color: #fff; border-bottom-color: var(--live); }
-.games img { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 22%; }
-/* Phones: icon over the name. */
-@media (max-width: 30rem) {
-	.games a { flex-direction: column; gap: 0.2rem; font-size: 0.78rem; padding: 0.45rem 0.25rem; }
+.games a:hover { background: var(--milk); color: var(--cocoa); }
+.games a[aria-current] { background: var(--honey); }
+.games a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cocoa); }
+.games img { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 22%; }
+@media (min-width: 44rem) {
+	.games ul { grid-template-columns: repeat(3, minmax(0, 13rem)); }
+	.games a { flex-direction: row; gap: 0.6rem; min-height: 3rem; font-size: 0.68rem; }
 }
 
-/* The page header: sticks to the top, with the page's sections */
+/* ---- The page header: sticks to the top, with the page's sections ------- */
 .top {
 	position: sticky;
 	top: 0;
 	z-index: 5;
-	background: var(--paper);
-	border-bottom: 1px solid var(--line);
-	box-shadow: 0 2px 10px rgba(43, 36, 32, 0.06);
+	background: var(--butter);
+	border-block: var(--line) solid var(--cocoa);
 }
 .top .inner {
-	max-width: 72rem;
+	max-width: calc(70rem + 2 * var(--gutter));
 	margin: 0 auto;
-	padding: 0.25rem clamp(1rem, 4vw, 2.5rem);
+	padding: 0.3rem var(--gutter);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-areas: "brand get" "nav nav";
 	align-items: center;
 	column-gap: 1rem;
 }
-/* One row once brand, every section link and the download button fit. */
-@media (min-width: 76rem) {
-	.top .inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav get"; }
+@media (min-width: 78rem) {
+	.top .inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav get"; column-gap: 1.25rem; }
 }
 .top .brand { grid-area: brand; }
 .top .sections { grid-area: nav; }
 .top .get { grid-area: get; }
 .brand {
-	font-family: "Courier New", Courier, monospace;
-	font-weight: 700;
-	font-size: clamp(1.05rem, 3.8vw, 1.3rem);
-	letter-spacing: 0.04em;
-	color: var(--ink);
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 0.6em;
+	min-height: 44px;
+	padding: 0.3rem 0;
+	color: var(--cocoa);
+	font: 400 clamp(0.72rem, 3.2vw, 0.9rem)/1.3 var(--title);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 	text-decoration: none;
-	display: inline-block;
-	padding: 0.6rem 0;         /* >= 44px tap target */
 }
-.brand .door { color: var(--accent); }
+.brand .door { color: var(--brick-ink); }
 .sections {
 	display: flex;
-	gap: 0.15rem 0.9rem;
+	gap: 0 0.6rem;
 	min-width: 0;
+	margin-left: -0.4rem;   /* the first link's text lines up with the brand */
 	/* Phones: one row that scrolls sideways, faded at the right edge. */
 	overflow-x: auto;
 	scrollbar-width: none;
@@ -137,363 +219,246 @@ html { scroll-padding-top: calc(var(--header-h, 6.5rem) + 0.5rem); }
 	-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
 	mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
 	padding-right: 1.5rem;
-	margin-right: calc(-1 * clamp(1rem, 4vw, 2.5rem));   /* scroll to the screen's edge */
+	margin-right: calc(-1 * var(--gutter));
 }
 .sections::-webkit-scrollbar { display: none; }
-@media (min-width: 76rem) {
-	.sections { justify-content: flex-end; -webkit-mask-image: none; mask-image: none; padding-right: 0; margin-right: 0; }
+@media (min-width: 78rem) {
+	.sections { gap: 0 0.4rem; -webkit-mask-image: none; mask-image: none; padding-right: 0; margin: 0; }
+	.sections a:first-child { margin-left: auto; }
 }
 .sections a {
 	flex: none;
-	font-size: 0.95rem;
-	color: var(--ink-soft);
-	text-decoration: none;
-	padding: 0.6rem 0.2rem;    /* ~44px tap target */
-	border-bottom: 2px solid transparent;
-}
-.sections a:hover { color: var(--ink); }
-.sections a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
-
-/* The small download button: in the header, on each card of the family
-   list and in the footer. One that carries data-ios and data-android opens
-   the visitor's own store on a phone or tablet (nav.js); elsewhere it
-   leads to the two store badges in the game's hero (#get). */
-.get {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-	padding: 0.45rem 0.9rem;
-	border-radius: 10px;
-	background: var(--accent);
-	color: var(--accent-ink);
-	font-family: "Courier New", Courier, monospace;
+	padding: 0 0.4rem;
+	color: var(--cocoa-soft);
+	font-size: 0.95rem;
 	font-weight: 700;
-	font-size: 0.9rem;
-	letter-spacing: 0.04em;
 	text-decoration: none;
-	white-space: nowrap;
+	box-shadow: inset 0 -4px 0 transparent;
 }
-.get:hover { filter: brightness(1.08); }
+.sections a:hover { color: var(--cocoa-deep); }
+/* The row clips what sticks out of it, so the focus ring is drawn inside. */
+.sections a:focus-visible { outline-offset: -3px; }
+.sections a[aria-current] { color: var(--cocoa-deep); box-shadow: inset 0 -4px 0 var(--honey); }
+
+/* ---- Buttons ------------------------------------------------------------
+   The honey button is the game's PLAY: the download button in the header, on
+   each card of the family list, in the footer, and the deck's own buttons.
+   A .get that carries data-ios and data-android opens the visitor's own
+   store on a phone or tablet (nav.js); elsewhere it leads to the two store
+   badges in the game's hero (#get). */
+.get, .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	background: var(--honey);
+	color: var(--cocoa-deep);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-btn);
+	box-shadow: var(--edge);
+	font: 400 0.68rem/1.25 var(--title);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+	text-align: center;
+	cursor: pointer;
+}
+.get:hover, .btn:hover { background: #f0c263; color: var(--cocoa-deep); }
+.get:active, .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cocoa); }
+.btn.plain { background: var(--milk); }
+.btn.plain:hover { background: var(--butter); }
 .get .long { display: none; }
 @media (min-width: 30rem) {
 	.get .long { display: inline; }
 	.get .short { display: none; }
 }
 
-/* Hero */
+/* ---- The hero: 44 Maple under a pale sky -------------------------------- */
 .hero {
-	background: var(--night);
-	color: var(--night-ink);
-	padding: clamp(2.5rem, 8vw, 5rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 9vw, 5.5rem);
+	position: relative;
+	overflow: hidden;
+	padding: clamp(2.75rem, 9vw, 5rem) var(--gutter) 0;
+	background: linear-gradient(var(--butter), var(--sky) 75%);
+}
+/* The sun, low behind the roof. */
+.hero::before {
+	content: "";
+	position: absolute;
+	top: clamp(0.9rem, 3.5vw, 1.75rem);
+	left: calc(50% + clamp(2.5rem, 16vw, 15rem));
+	width: clamp(3.5rem, 12vw, 5.5rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #f3d9a0;
+	box-shadow: 0 0 0 clamp(0.5rem, 2vw, 0.9rem) rgba(243, 217, 160, 0.4);
+}
+/* The pavement. */
+.hero::after {
+	content: "";
+	display: block;
+	height: 1.1rem;
+	margin: 0 calc(-1 * var(--gutter));
+	background: var(--ground);
+	border-top: 4px solid var(--cocoa);
+}
+.building { position: relative; max-width: 70rem; margin: 0 auto; }
+.roof {
+	height: 1.3rem;
+	margin: 0 -0.7rem;
+	background: var(--brick-deep);
+	border-top: 4px solid var(--cocoa);
+	border-radius: 3px 3px 0 0;
+}
+.wall {
+	padding: clamp(1.25rem, 4.5vw, 2.75rem) clamp(0.75rem, 4vw, 2.75rem);
+	background-color: var(--brick);
+	background-image: var(--windows), var(--bricks);
+	background-size: 40% auto, 32px 32px;      /* five windows across */
+	background-position: 0 0, 0 0;
+	background-repeat: repeat round, repeat;   /* whole rows of windows, top to bottom */
+}
+@media (min-width: 40rem) {
+	.wall { background-size: 28.5714% auto, 32px 32px; }   /* seven */
+}
+@media (min-width: 64rem) {
+	.wall { background-size: 20% auto, 32px 32px; }        /* ten */
+}
+/* The ground floor: a darker course of brick, and the front door under its
+   awning. */
+.lobby {
+	display: grid;
+	justify-content: center;
+	padding-top: 2.5rem;
+	background: var(--brick-deep) var(--bricks) 0 0 / 32px 32px;
+	border-top: 4px solid var(--cocoa);
+}
+.lobby .door {
+	position: relative;
+	display: block;
+	width: 4.25rem;
+	height: 5.25rem;
+	background:
+		radial-gradient(circle at 76% 62%, var(--cocoa) 0 0.2rem, transparent 0.22rem),
+		linear-gradient(#f6d98f, #f6d98f) 50% 0.7rem / 2.4rem 1.3rem no-repeat,
+		var(--honey);
+	border: var(--line) solid var(--cocoa);
+	border-bottom: 0;
+	border-radius: 0.4rem 0.4rem 0 0;
+}
+.lobby .door::before {
+	content: "";
+	position: absolute;
+	left: -1.1rem;
+	right: -1.1rem;
+	top: -1.9rem;
+	height: 1.4rem;
+	background: repeating-linear-gradient(90deg, var(--happy) 0 0.8rem, var(--milk) 0.8rem 1.6rem);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.5rem 0.5rem 0.9rem 0.9rem;
+}
+
+.hero-grid { display: grid; gap: 1.25rem; justify-items: center; }
+.hero-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: center; width: 100%; min-width: 0; }
+@media (min-width: 60rem) {
+	.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 2.5rem; align-items: start; }
+	.hero-side { justify-items: start; }
+}
+
+/* The signboard: TINY over LANDLORD, as on the title screen. */
+.signboard {
+	width: min(33rem, 100%);
+	padding: clamp(1.1rem, 4.5vw, 2rem) clamp(0.9rem, 4vw, 2rem);
+	background: var(--butter);
+	border: 4px solid var(--cocoa);
+	border-radius: 1.6rem;
+	text-align: center;
+	container-type: inline-size;   /* the title is sized to the board (below) */
+}
+h1 { margin: 0; font-size: 1rem; line-height: 1; }
+h1 .tiny {
+	display: block;
+	margin-bottom: 0.5em;
+	color: var(--brick-deep);   /* the darker brick: 3.3:1 on butter */
+	font-size: clamp(1.15rem, 5.4vw, 2.1rem);
+	letter-spacing: 0.14em;
+	text-indent: 0.14em;
+}
+h1 .big {
+	display: block;
+	font-size: clamp(1.6rem, 8.6vw, 3.6rem);
+	letter-spacing: 0.06em;
+	text-indent: 0.06em;
+}
+.signboard .lede {
+	margin: 1.1rem auto 0;
+	max-width: 27rem;
+	color: var(--cocoa);
+	font-size: clamp(1.05rem, 3.6vw, 1.2rem);
+	line-height: 1.45;
+}
+/* LANDLORD is one word, 6.9em wide: on a narrow board (a column beside the
+   building on a small laptop) it shrinks with the board instead of leaving it. */
+@supports (width: 1cqi) {
+	h1 .tiny { font-size: min(clamp(1.15rem, 5.4vw, 2.1rem), 8cqi); }
+	h1 .big { font-size: min(clamp(1.6rem, 8.6vw, 3.6rem), 13.5cqi); }
+}
+/* The spin-off's name hangs under the board on two chains. */
+.signboard.hung { position: relative; margin-bottom: clamp(3.9rem, 15vw, 5rem); }
+.plaque {
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 0.9rem);
+	padding: 0.5rem 1.2rem 0.45rem;
+	background: var(--honey);
+	border: 4px solid var(--cocoa);
+	border-radius: 0.9rem;
+	font-size: clamp(1.15rem, 5.6vw, 1.9rem);
+	line-height: 1.2;
+	letter-spacing: 0.1em;
+	text-indent: 0.1em;
+	white-space: nowrap;
+	transform: translateX(-50%) rotate(-2deg);
+}
+.plaque::before, .plaque::after {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	width: 4px;
+	height: 1.15rem;
+	background: var(--cocoa);
+}
+.plaque::before { left: 18%; }
+.plaque::after { right: 18%; }
+
+/* The plate under the board: where the game's PLAY button is. */
+.plate {
+	width: min(33rem, 100%);
+	padding: 0.9rem clamp(0.9rem, 4vw, 1.5rem) 0.85rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
 	text-align: center;
 }
-.hero .inner { max-width: 44rem; margin: 0 auto; }
-.kicker {
-	font-family: "Courier New", Courier, monospace;
-	text-transform: uppercase;
-	letter-spacing: 0.22em;
-	font-size: clamp(0.72rem, 2.6vw, 0.85rem);
-	color: #b8aed6;
-	margin: 0 0 1rem;
-}
-h1 {
-	font-family: "Courier New", Courier, monospace;
-	font-weight: 700;
-	font-size: clamp(2rem, 9vw, 3.75rem);
-	line-height: 1.05;
-	letter-spacing: 0.02em;
-	margin: 0 0 1rem;
-}
-.lede {
-	font-size: clamp(1.05rem, 3.4vw, 1.3rem);
-	color: #d8d2e6;
-	margin: 0 auto 2rem;
-	max-width: 36rem;
-}
-
-/* The sample card */
-.card {
-	background: var(--card);
-	color: var(--ink);
-	border: 1px solid var(--line);
-	border-radius: 14px;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-	max-width: min(21rem, 100%);
-	margin: 0 auto 2rem;
-	padding: 1.4rem 1.3rem 1.2rem;
-	text-align: left;
-	transform: rotate(-1.5deg);
-}
-.card .from {
-	font-family: "Courier New", Courier, monospace;
-	font-size: 0.8rem;
-	text-transform: uppercase;
-	letter-spacing: 0.14em;
-	color: var(--ink-soft);
-	margin: 0 0 0.5rem;
-}
-.card .ask { font-size: clamp(1.05rem, 3.6vw, 1.2rem); margin: 0 0 1rem; }
-.card .swipes {
-	display: flex;
-	justify-content: space-between;
-	gap: 0.75rem;
-	font-family: "Courier New", Courier, monospace;
-	font-size: 0.85rem;
-	letter-spacing: 0.06em;
-}
-/* A brass flat number pinned to a card's corner, like the one on the door */
-.card { position: relative; }
-.card .flat {
-	position: absolute;
-	top: -0.9rem;
-	right: 1.1rem;
-	font-family: "Courier New", Courier, monospace;
-	font-weight: 700;
-	font-size: 1.05rem;
-	letter-spacing: 0.08em;
-	line-height: 1;
-	color: #3b2a12;
-	background: linear-gradient(160deg, #f1d58a, #c99a3e);
-	border: 1px solid #8a6424;
-	border-radius: 6px;
-	padding: 0.4rem 0.6rem;
-	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-	transform: rotate(3deg);
-}
-.card .swipes .no { color: var(--no); }
-.card .swipes .yes { color: var(--accent); }
-
-.hero .fine { color: #a79dc4; font-size: 0.9rem; margin: 1rem 0 0; }
-
-/* Buttons */
-.btn {
-	display: inline-block;
-	background: var(--accent);
-	color: var(--accent-ink);
-	font-family: "Courier New", Courier, monospace;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-	text-decoration: none;
-	border: 0;
-	border-radius: 10px;
-	padding: 0.9rem 1.5rem;
-	min-height: 44px;
-	font-size: clamp(0.95rem, 3.8vw, 1.05rem);
-}
-.btn:hover { filter: brightness(1.08); }
-.btn.ghost {
-	background: transparent;
-	color: var(--night-ink);
-	border: 1px solid #564a78;
-}
-
-/* Sections */
-.section { padding: clamp(2.25rem, 7vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
-.section .inner { max-width: 44rem; margin: 0 auto; }
-.section.alt { background: #efe7d7; }
-h2 {
-	font-family: "Courier New", Courier, monospace;
-	font-size: clamp(1.4rem, 5vw, 1.9rem);
-	letter-spacing: 0.02em;
-	margin: 0 0 1rem;
-}
-
-.stats {
-	list-style: none;
-	margin: 1.5rem 0 0;
-	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-	gap: 0.9rem;
-}
-.stats li {
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 10px;
-	padding: 0.9rem 1rem;
-	min-width: 0;
-}
-.stats b {
-	display: block;
-	font-family: "Courier New", Courier, monospace;
-	text-transform: uppercase;
+.plate .out {
+	margin: 0 0 0.75rem;
+	font: 400 0.66rem/1.4 var(--title);
 	letter-spacing: 0.1em;
-	font-size: 0.85rem;
-	margin-bottom: 0.25rem;
-}
-
-/* Footer: the same map of the site on every page */
-footer { background: var(--night); color: #b8aed6; font-size: 0.95rem; }
-footer .inner {
-	max-width: 64rem;
-	margin: 0 auto;
-	padding: 2.25rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
-}
-.foot {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-	gap: 1.5rem 2rem;
-}
-/* Six blocks: three a row keeps the two stores' lists side by side, under
-   the games, the policies and the terms. */
-@media (min-width: 48rem) {
-	.foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.foot-h {
-	font-family: "Courier New", Courier, monospace;
-	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.14em;
-	font-size: 0.78rem;
-	color: var(--night-ink);
-	margin: 0 0 0.35rem;
 }
-.foot ul { list-style: none; margin: 0; padding: 0; }
-footer a {
-	color: #d8d2e6;
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;     /* tap target */
-	text-decoration: none;
-}
-footer a:hover, footer a[aria-current] { color: #fff; text-decoration: underline; }
-.foot-get { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-footer .get { color: var(--accent-ink); padding: 0.45rem 0.9rem; }
-footer .get:hover { text-decoration: none; }
-.legal {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem 1.5rem;
-	align-items: baseline;
-	margin: 1.75rem 0 0;
-	padding-top: 1rem;
-	border-top: 1px solid #3b3150;
-	font-size: 0.85rem;
-	color: #a79dc4;
-}
-.legal .tm { flex-basis: 100%; }
-
-/* Document pages (privacy, 404) */
-.doc { max-width: 44rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) 3rem; }
-.doc h1 { color: var(--ink); font-size: clamp(1.7rem, 7vw, 2.5rem); }
-.doc .lede { color: var(--ink); max-width: none; margin: 0 0 1.5rem; }   /* the hero's light lede is unreadable on paper */
-.doc .date {
-	font-family: "Courier New", Courier, monospace;
-	font-size: 0.85rem;
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	color: var(--ink-soft);
-}
-.doc .todo { background: #fdeec9; border: 1px solid #e8cf8d; border-radius: 8px; padding: 0.6rem 0.9rem; }
-/* Policy versions (tools/policy.mjs): the notice on an old version, and
-   the "Changes and past versions" table. */
-.archived {
-	background: #fdeec9;
-	border: 1px solid #e8cf8d;
-	border-radius: 10px;
-	padding: 0.9rem 1.1rem;
-	margin: 1rem 0 1.5rem;
-}
-.archived strong { display: block; }
-.tablewrap { overflow-x: auto; margin: 0 0 1rem; }
-.doc table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
-/* Words wrap normally in the table: the body's overflow-wrap: anywhere
-   squeezed a column to a letter per line at 320 px (playbook §11). */
-.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); overflow-wrap: normal; }
-.doc th { color: var(--ink-soft); font-family: "Courier New", Courier, monospace; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.doc td:first-child { width: 40%; }
-.doc tr[data-current] td { background: var(--card); }
-
-.summary, .toc {
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 12px;
-	padding: 1.1rem 1.3rem;
-	margin: 1.5rem 0;
-}
-.summary h2, .toc h2 { font-size: 1.1rem; margin-top: 0; }
-.toc ol { margin: 0; padding-left: 1.2rem; }
-code {
-	font-family: "Courier New", Courier, monospace;
-	background: #ece4d2;
-	padding: 0.1em 0.3em;
-	border-radius: 4px;
-	font-size: 0.92em;
-}
-.center { text-align: center; }
-
-/* The game's icon above the hero kicker */
-.hero .icon {
-	display: block;
-	width: clamp(4.5rem, 18vw, 6rem);
-	height: auto;
-	aspect-ratio: 1;
-	margin: 0 auto 1.25rem;
-	border-radius: 22%;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+.plate .lede { margin: 0 auto 1rem; max-width: 27rem; font-size: clamp(1.05rem, 3.6vw, 1.2rem); line-height: 1.45; }
+.plate .fine { margin: 0.75rem 0 0; color: var(--cocoa-soft); font-size: 0.9rem; line-height: 1.4; }
+/* On a phone the wall and the plate give up some padding, so the two store
+   badges still fit on one row at 375px (they need 298px at their 44px floor). */
+@media (max-width: 26rem) {
+	.wall { padding-inline: 0.6rem; }
+	.plate { padding-inline: 0.6rem; }
 }
 
-/* Who runs a racket (Idle's floors) */
-.stats .who { display: block; color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.35rem; }
-
-/* The Tiny Landlord games (the family list on every page) */
-.family {
-	list-style: none;
-	margin: 1.5rem 0 0;
-	padding: 0;
-	display: grid;
-	gap: 0.9rem;
-}
-/* Each game is a card: its page link, then its own download button. */
-.family li {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.6rem 1rem;
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 12px;
-	padding: 0.9rem 1rem;
-	min-width: 0;
-}
-.family li:hover { border-color: var(--accent); }
-.family li:has([aria-current="page"]) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.family .fam {
-	display: flex;
-	align-items: center;
-	gap: 0.9rem;
-	flex: 1 1 15rem;
-	min-width: 0;
-	min-height: 44px;
-	color: var(--ink);
-	text-decoration: none;
-}
-.family .get { margin-left: auto; }
-.family img {
-	flex: none;
-	width: 3.5rem;
-	height: 3.5rem;
-	border-radius: 22%;
-}
-.family span { min-width: 0; }
-.family b {
-	display: block;
-	font-family: "Courier New", Courier, monospace;
-	letter-spacing: 0.04em;
-	margin-bottom: 0.15rem;
-}
-.family small { display: block; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
-.family .here {
-	display: block;
-	font-family: "Courier New", Courier, monospace;
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	font-size: 0.72rem;
-	color: var(--accent);
-	margin-top: 0.3rem;
-}
-
-/* Store badges: the stores' own artwork, unaltered (img/app-store.svg is
+/* ---- Store badges: the stores' own artwork, unaltered (img/app-store.svg is
    Apple's, img/google-play.png is Google's). Both stores' rules: the same
    height for each, the App Store badge first, and clear space around it of a
    quarter of its height. The pair shrinks together to stay on one row (6.4 =
@@ -501,63 +466,328 @@ code {
    target; below that they stack. */
 .stores { display: flex; flex-wrap: wrap; gap: 16px; margin: 1rem 0 0; container-type: inline-size; }
 .store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
-.store-badge img { height: 48px; width: auto; }
-.hero .stores { justify-content: center; margin: 0; }
+.store-badge img { height: 48px; width: auto; max-width: none; }
+.plate .stores { justify-content: center; margin: 0; }
 /* A "Get" button lands here with the game's name still on screen above. */
 #get { scroll-margin-top: 30vh; }
 @supports (height: 1cqi) {
 	.store-badge img { height: clamp(44px, calc((100cqi - 16px) / 6.4), 54px); }
-	.hero .store-badge img { height: clamp(44px, calc((100cqi - 16px) / 6.4), 62px); }
+	.plate .store-badge img { height: clamp(44px, calc((100cqi - 16px) / 6.4), 58px); }
 }
 
-/* Released game's hero: the pitch beside a real screenshot */
-.hero.split .inner {
-	max-width: 64rem;
-	display: grid;
-	gap: 2.5rem 3rem;
-	align-items: center;
+/* ---- The deck (deck.js): the game's play screen ------------------------- */
+.deck { width: min(23rem, 100%); min-width: 0; }
+.hud {
+	padding: 1.15rem 0.75rem 0.6rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
 }
-@media (min-width: 48rem) {
-	.hero.split { text-align: left; }
-	.hero.split .inner { grid-template-columns: minmax(0, 1fr) auto; }
-	.hero.split .icon { margin-left: 0; }
-	.hero.split .lede { margin-left: 0; }
-	.hero.split .stores { justify-content: flex-start; }
-}
-.hero-shot {
-	justify-self: center;
-	width: min(15rem, 66vw);
-	margin: 0;
-	transform: rotate(1.5deg);
-}
-.hero-shot img {
+.needles { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; }
+/* A medallion: fills from the bottom to its needle's level. */
+.medal {
+	--v: 50;
+	--c: var(--cash);
+	--i: var(--i-cash);
+	position: relative;
 	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: 18px;
-	border: 4px solid var(--card);
-	box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+	flex: none;
+	width: clamp(3rem, 15vw, 3.6rem);
+	aspect-ratio: 1;
+	border: var(--line) solid var(--cocoa);
+	border-radius: 50%;
+	background: linear-gradient(to top, var(--c) calc(var(--v) * 1%), var(--milk) 0);
+	transition: --v 450ms ease-out;
+}
+.medal::after {
+	content: "";
+	position: absolute;
+	inset: 16%;
+	background: var(--i) center / contain no-repeat;
+}
+.medal[data-needle="happy"], .medal[data-stat="happy"] { --c: var(--happy); --i: var(--i-happy); }
+.medal[data-needle="rep"], .medal[data-stat="rep"] { --c: var(--rep); --i: var(--i-rep); }
+.medal[data-needle="weird"], .medal[data-stat="weird"] { --c: var(--weird); --i: var(--i-weird); }
+.medal[data-stat="home"] { --c: var(--brick); --i: var(--i-home); }
+/* The dot above a medallion: this choice would move that needle. */
+.medal::before {
+	content: "";
+	position: absolute;
+	top: -0.85rem;
+	left: 50%;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-left: -0.25rem;
+	border-radius: 50%;
+	background: var(--cocoa);
+	transform: scale(0);
+	transition: transform 120ms;
+}
+.medal[data-preview]::before { transform: scale(1); }
+.medal[data-moved] { animation: bump 450ms ease-out; }
+@keyframes bump { 40% { transform: scale(1.12); } }
+.day {
+	margin: 0.6rem 0 0;
+	font: 400 0.7rem/1.3 var(--title);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-align: center;
 }
 
-/* Screenshots: one row that scrolls sideways, each opens the viewer */
-.section .inner.wide { max-width: 64rem; }
+.stage { position: relative; margin-top: 1.1rem; }
+/* The next card, waiting under this one. */
+.stage::before {
+	content: "";
+	position: absolute;
+	inset: 0.4rem 0.2rem 0.2rem;
+	background: #e8dcc3;
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
+	transform: rotate(-3deg);
+}
+.deck[data-over] .stage::before { display: none; }
+.tl-card {
+	position: relative;
+	padding: 1.5rem 1rem 1rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
+	box-shadow: var(--edge);
+	text-align: center;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: grab;
+	transform: translateX(var(--dx, 0px)) rotate(var(--tilt, 0deg));
+	transition: transform 220ms, opacity 220ms;
+}
+/* The fine line inside a card's edge. */
+.tl-card::before {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border: 1.5px solid rgba(92, 66, 56, 0.22);
+	border-radius: calc(var(--r-panel) - 8px);
+	pointer-events: none;
+}
+/* The portrait must not start the browser's own image drag. */
+.tl-card img { pointer-events: none; -webkit-user-drag: none; }
+.tl-card[data-dragging] { transition: none; cursor: grabbing; }
+.tl-card[data-out="left"] { transform: translateX(-115%) rotate(-16deg); opacity: 0; }
+.tl-card[data-out="right"] { transform: translateX(115%) rotate(16deg); opacity: 0; }
+.tl-card[data-in] { transform: translateY(0.9rem) scale(0.96); opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+	.tl-card, .medal { transition: none; }
+	.medal[data-moved] { animation: none; }
+}
+
+/* A tenant's portrait: 32 px pixel art on a pastel tile. */
+.face {
+	display: block;
+	width: 4rem;
+	height: 4rem;
+	background: var(--tint, #f4d58d);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.9rem;
+	image-rendering: pixelated;
+}
+.face[src*="ghost_3b"], .face[src*="wendell"], .face[src*="basement_thing"], .face[src*="swamp_prince"],
+.face[src*="madame_echo"], .face[src*="static_choir"], .face[src*="doppel"], .face[src*="clockmaker"] { --tint: #cdbdeb; }
+.face[src*="madame_pigeon"], .face[src*="grandma_mittens"], .face[src*="mino"] { --tint: #f7b9ce; }
+.face[src*="slime_family"], .face[src*="unit_7"], .face[src*="helene_1c"] { --tint: #d4efe3; }
+.face[src*="ferdinand"], .face[src*="fernando"] { --tint: #bfe0b5; }
+.face[src*="dr_fang"], .face[src*="gary"] { --tint: #f2b19a; }
+
+.face.icon { border-radius: 22%; image-rendering: auto; }
+.tile { position: relative; display: block; width: fit-content; margin: 0 auto 0.8rem; }
+.tile .face { width: 6rem; height: 6rem; border-radius: 1.2rem; }
+@media (min-width: 26rem) {
+	.tile .face { width: 8rem; height: 8rem; }
+}
+/* The mood badge on the tile's corner (deck.js sets data-mood on the card). */
+.tile::after {
+	content: "";
+	position: absolute;
+	top: -0.7rem;
+	right: -0.9rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	background: var(--milk) url(/img/emotes/sparkle.png) center / 1.5rem no-repeat;
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.7rem;
+	image-rendering: pixelated;
+}
+[data-mood="happy"] .tile::after, [data-mood="friendly"] .tile::after { background-image: url(/img/emotes/heart.png); }
+[data-mood="mad"] .tile::after { background-image: url(/img/emotes/anger.png); }
+[data-mood="sad"] .tile::after { background-image: url(/img/emotes/tear.png); }
+[data-mood="suspicious"] .tile::after { background-image: url(/img/emotes/question.png); }
+[data-mood="scared"] .tile::after, [data-mood="surprised"] .tile::after { background-image: url(/img/emotes/exclaim.png); }
+
+.tl-card .name {
+	margin: 0 0 0.35rem;
+	font: 400 clamp(0.82rem, 3.9vw, 1rem)/1.3 var(--title);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.apt {
+	display: inline-block;
+	padding: 0.1rem 0.55rem;
+	background: var(--milk);
+	border: 1.5px solid var(--cocoa-soft);
+	border-radius: 1rem;
+	color: var(--cocoa);
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.tl-card .text {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 7.6em;
+	margin: 0.9rem 0 0;
+	padding: 0 0.25rem;
+	font-size: clamp(1.02rem, 4.4vw, 1.12rem);
+	line-height: 1.42;
+}
+.choices { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.9rem; }
+.choices button {
+	min-width: 0;
+	min-height: 3.25rem;
+	padding: 0.4rem 0.4rem;
+	background: var(--milk);
+	color: var(--cocoa-deep);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-btn);
+	font: 700 0.9rem/1.2 var(--text);
+	cursor: pointer;
+}
+.deck[data-lean="left"] [data-choice="left"],
+.deck[data-lean="right"] [data-choice="right"] { background: var(--honey); box-shadow: var(--edge); transform: translateY(-2px); }
+.deck:not([data-ready]) .choices button { pointer-events: none; }
+.log {
+	width: fit-content;
+	max-width: 100%;
+	min-height: 2.9em;
+	margin: 1rem auto 0;
+	padding: 0.35rem 0.8rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.9rem;
+	font-size: 0.85rem;
+	line-height: 1.35;
+	text-align: center;
+}
+.log:empty { visibility: hidden; }
+/* The end of the sample run: the game's ending panel. */
+.deck-end {
+	padding: 1.5rem 1.1rem 1.2rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
+	text-align: center;
+}
+.deck-end .title { margin: 0 0 0.6rem; color: var(--brick-ink); font-size: 1.05rem; letter-spacing: 0.1em; }
+.deck-end p { margin: 0 0 1rem; }
+.deck-end .btn, .deck-end .get { width: 100%; margin-top: 0.6rem; min-height: 3rem; }
+.deck-end .get .short { display: none; }
+.deck-end .get .long { display: inline; }
+
+/* ---- Sections ----------------------------------------------------------- */
+.section { padding: clamp(2.25rem, 7vw, 4rem) var(--gutter) 0; }
+.section:last-child { padding-bottom: clamp(2.5rem, 8vw, 4.5rem); }
+.section > .inner { max-width: 46rem; margin: 0 auto; }
+.section > .inner.wide { max-width: 70rem; }
+.section h2 { text-align: center; text-wrap: balance; }
+.intro { max-width: 40rem; margin-inline: auto; text-align: center; text-wrap: balance; }
+h2 .bang { margin-left: -0.28em; }
+/* The game's panel: butter, a cocoa outline, big corners. */
+.panel {
+	padding: clamp(1.25rem, 5vw, 2rem) clamp(1.1rem, 5vw, 2.25rem);
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
+}
+.panel > :last-child { margin-bottom: 0; }
+.panel.after, .intro.after { margin-top: 1.1rem; }
+
+/* A list of rows, as on the game's lists: a tile or a medallion, a title,
+   a line or two. */
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.rows > li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: clamp(0.8rem, 3.5vw, 1.2rem);
+	align-items: center;
+	padding: 0.85rem clamp(0.85rem, 3.5vw, 1.2rem);
+	background: var(--milk);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1.1rem;
+}
+.rows h3 { margin-bottom: 0.2rem; }
+.rows p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.rows .who { display: block; margin-top: 0.3rem; color: var(--cocoa-soft); font-size: 0.9rem; }
+.rows .seasons { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+.rows .seasons img { width: 2.25rem; height: 2.25rem; border-radius: 22%; border: 2px solid var(--cocoa); }
+@media (min-width: 52rem) {
+	.rows.two { grid-template-columns: 1fr 1fr; }
+}
+/* Plain entries inside a panel: a title, a line, a dashed rule between. */
+.ledger { list-style: none; margin: 0; padding: 0; }
+.ledger > li { padding: 0.9rem 0; border-top: 2px dashed rgba(92, 66, 56, 0.35); }
+.ledger > li:first-child { border-top: 0; padding-top: 0; }
+.ledger > li:last-child { padding-bottom: 0; }
+.ledger p { margin: 0; }
+@media (min-width: 52rem) {
+	.ledger.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+	.ledger.two > li:nth-child(2) { border-top: 0; padding-top: 0; }
+}
+
+/* The tenants: a roster of portrait tiles. */
+.roster {
+	list-style: none;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+	gap: 0.7rem;
+}
+.roster li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.9rem;
+	align-content: start;
+	padding: 0.85rem;
+	background: var(--milk);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1.1rem;
+}
+.roster .face { grid-row: 1 / span 2; }
+.roster h3 { margin: 0.1rem 0 0.3rem; font-size: 0.72rem; }
+.roster .apt { justify-self: start; align-self: start; }
+.roster p { grid-column: 1 / -1; margin: 0.7rem 0 0; font-size: 0.98rem; line-height: 1.45; }
+.roster .line { margin-top: 0.4rem; color: var(--cocoa-soft); }
+
+/* Screenshots: one row that scrolls sideways, each opens the viewer. */
 .shots {
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: clamp(9.5rem, 30vw, 12.5rem);
 	gap: 0.9rem;
-	margin: 1.5rem calc(-1 * clamp(1rem, 4vw, 2.5rem)) 0;
-	padding: 0.25rem clamp(1rem, 4vw, 2.5rem) 1rem;
+	margin: 0 calc(-1 * var(--gutter));
+	padding: 0.25rem var(--gutter) 1rem;
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
-	scroll-padding: 0 clamp(1rem, 4vw, 2.5rem);
+	scroll-padding: 0 var(--gutter);
 	scrollbar-width: thin;
-	scrollbar-color: var(--line) transparent;
+	scrollbar-color: var(--cocoa-soft) transparent;
 }
 .shots a {
 	display: block;
 	scroll-snap-align: start;
-	color: var(--ink-soft);
+	color: var(--cocoa);
 	text-decoration: none;
 	cursor: zoom-in;
 	-webkit-tap-highlight-color: transparent;
@@ -566,23 +796,168 @@ code {
 	display: block;
 	width: 100%;
 	height: auto;
-	border-radius: 12px;
-	border: 1px solid var(--line);
-	background: var(--card);
-	transition: transform 150ms, box-shadow 150ms;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1rem;
+	box-shadow: var(--edge);
 }
-.shots a:hover img { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(43, 36, 32, 0.18); }
-.shots span { display: block; font-size: 0.85rem; line-height: 1.4; margin-top: 0.5rem; }
-.hint { color: var(--ink-soft); font-size: 0.9rem; margin: 0.25rem 0 0; }
+.shots a:active img { transform: translateY(3px); box-shadow: 0 1px 0 var(--cocoa); }
+.shots span { display: block; margin-top: 0.75rem; font-size: 0.9rem; font-weight: 700; line-height: 1.35; }
+.hint { margin: 0; color: var(--cocoa-soft); font-size: 0.9rem; text-align: center; }
 
-/* Screenshot viewer (lightbox.js, from mooddude.app) */
+/* The Tiny Landlord games (the family list on every page): each game a row,
+   its page link, then its own download button. */
+.family { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+.family li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 1rem;
+	min-width: 0;
+	padding: 0.8rem clamp(0.8rem, 3.5vw, 1.1rem) calc(0.8rem + 4px);
+	background: var(--milk);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1.1rem;
+}
+.family li:has([aria-current="page"]) { background: var(--butter); }
+.family .fam {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	flex: 1 1 15rem;
+	min-width: 0;
+	min-height: 44px;
+	color: var(--cocoa);
+	text-decoration: none;
+}
+.family .get { margin-left: auto; }
+.family img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 22%; border: 2px solid var(--cocoa); }
+.family span { min-width: 0; }
+.family b {
+	display: block;
+	margin-bottom: 0.2rem;
+	font: 400 0.8rem/1.3 var(--title);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.family small { display: block; color: var(--cocoa); font-size: 0.95rem; line-height: 1.4; }
+.family .here { display: block; margin-top: 0.3rem; color: var(--brick-ink); font-size: 0.85rem; font-weight: 700; }
+.fam:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+/* ---- Footer: the basement. The same map of the site on every page ------- */
+footer {
+	margin-top: clamp(2.5rem, 8vw, 4.5rem);
+	background: var(--cocoa-deep);
+	color: #e9d9c2;
+	font-size: 0.95rem;
+	border-top: 4px solid var(--cocoa-deep);
+}
+/* A course of bricks where the building meets the ground. */
+footer::before {
+	content: "";
+	display: block;
+	height: 16px;
+	background: var(--brick) var(--bricks) 0 0 / 32px 32px;
+}
+main:has(> .section:last-child) + footer { margin-top: 0; }
+footer .inner { max-width: calc(70rem + 2 * var(--gutter)); margin: 0 auto; padding: 2.25rem var(--gutter) 2.5rem; }
+.foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.5rem 2rem; }
+/* Six blocks: three a row keeps the two stores' lists side by side, under
+   the games, the policies and the terms. */
+@media (min-width: 48rem) {
+	.foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.foot-h {
+	margin: 0 0 0.35rem;
+	color: var(--butter);
+	font: 400 0.66rem/1.4 var(--title);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.foot ul { list-style: none; margin: 0; padding: 0; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--milk); text-decoration: none; }
+footer a:hover, footer a[aria-current] { color: #fff; text-decoration: underline; }
+.foot-get { display: flex; flex-wrap: wrap; gap: 0.6rem 0.5rem; padding-bottom: 4px; }
+footer .get { color: var(--cocoa-deep); border-color: #2f201a; box-shadow: 0 4px 0 #2f201a; }
+footer .get:hover { color: var(--cocoa-deep); text-decoration: none; }
+footer .get:active { box-shadow: 0 1px 0 #2f201a; }
+.legal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+	align-items: baseline;
+	margin: 1.75rem 0 0;
+	padding-top: 1rem;
+	border-top: 2px dashed rgba(251, 238, 211, 0.3);
+	color: #dcc9b0;
+	font-size: 0.85rem;
+}
+.legal .tm { flex-basis: 100%; }
+/* A link inside the small print: underlined, since it sits in a sentence.
+   Inline, so its 44 px of tap height is padding that does not push the
+   lines apart. */
+.legal .tm a { display: inline; padding-block: 0.95rem; text-decoration: underline; }
+
+/* ---- Document pages (privacy, terms, 404) ------------------------------- */
+.doc { max-width: 46rem; margin: 0 auto; padding: clamp(1.75rem, 6vw, 3.25rem) var(--gutter) 1rem; }
+.doc h1 { margin: 0 0 1rem; font-size: clamp(1.3rem, 6vw, 2rem); line-height: 1.25; }
+.doc h2 { margin-top: 2.25rem; font-size: clamp(0.95rem, 0.85rem + 0.8vw, 1.15rem); }
+.doc h3 { margin-top: 1.75rem; font-size: 0.8rem; }
+.doc .lede { margin: 0 0 1.5rem; font-size: 1.1rem; }
+.doc .date { margin-bottom: 0.75rem; color: var(--cocoa-soft); font-size: 0.9rem; font-weight: 700; }
+.doc li { margin-bottom: 0.35rem; }
+.doc .todo { background: #f8e3a8; border: var(--line) solid var(--cocoa); border-radius: 0.8rem; padding: 0.6rem 0.9rem; }
+/* Policy versions (tools/policy.mjs): the notice on an old version, and
+   the "Changes and past versions" table. */
+.archived {
+	margin: 1rem 0 1.5rem;
+	padding: 0.9rem 1.1rem;
+	background: #f8e3a8;
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1.1rem;
+}
+.archived strong { display: block; }
+.tablewrap { overflow-x: auto; margin: 0 0 1rem; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+/* Words wrap normally in the table: the body's overflow-wrap: anywhere
+   squeezed a column to a letter per line at 320 px (playbook §11). */
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 2px dashed rgba(92, 66, 56, 0.35); overflow-wrap: normal; }
+.doc th { color: var(--cocoa-soft); font-size: 0.85rem; }
+.doc td:first-child { width: 40%; }
+.doc tr[data-current] td { background: var(--butter); }
+.summary, .toc {
+	margin: 1.5rem 0;
+	padding: 1.1rem 1.3rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: var(--r-panel);
+}
+.summary h2, .toc h2 { margin-top: 0; font-size: 0.9rem; }
+.summary > :last-child, .toc > :last-child { margin-bottom: 0; }
+.toc ol { margin: 0; padding-left: 1.4rem; }
+.toc a { display: inline-block; padding: 0.2rem 0; }
+code {
+	font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+	background: #efe0c2;
+	padding: 0.1em 0.3em;
+	border-radius: 4px;
+	font-size: 0.88em;
+}
+.center { text-align: center; }
+/* The 404: a card from nobody. */
+.doc .tl-card { width: min(21rem, 100%); margin: 1rem auto 2rem; cursor: default; box-shadow: none; }
+.doc .tl-card .text { min-height: 0; }
+.doc .tl-card .btn { width: 100%; margin: 1rem 0 4px; }
+.doc .family { text-align: left; }
+
+/* ---- Screenshot viewer (lightbox.js, from mooddude.app) ----------------- */
 .lb-open { overflow: hidden; }
 .lightbox {
 	width: 100%; height: 100%; max-width: none; max-height: none;
-	margin: 0; padding: 0; border: 0; background: transparent; color: #fff;
+	margin: 0; padding: 0; border: 0; background: transparent; color: var(--milk);
 	overflow: hidden;
 }
-.lightbox::backdrop { background: rgba(26, 21, 36, 0.97); }
+.lightbox::backdrop { background: rgba(58, 40, 33, 0.96); }
 .lightbox[open] { animation: lb-in 160ms ease-out; }
 @keyframes lb-in { from { opacity: 0; } }
 .lb-track {
@@ -599,19 +974,18 @@ code {
 }
 .lb-slide img {
 	display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
-	border-radius: 14px; border: 3px solid var(--card); background: var(--card);
-	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+	border-radius: 1.1rem; border: var(--line) solid var(--butter); background: var(--butter);
 }
 .lb-btn {
 	position: absolute; display: grid; place-items: center;
-	width: 48px; height: 48px; padding: 0; border-radius: 50%;
-	color: var(--ink); background: var(--card); border: 2px solid var(--ink);
-	box-shadow: 0 4px 0 var(--ink); cursor: pointer;
+	width: 48px; height: 48px; padding: 0; border-radius: var(--r-btn);
+	color: var(--cocoa-deep); background: var(--honey); border: var(--line) solid #2f201a;
+	box-shadow: 0 4px 0 #2f201a; cursor: pointer;
 	transition: transform 80ms, box-shadow 80ms, opacity 150ms;
 }
-.lb-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-.lb-btn:disabled { opacity: 0.3; cursor: default; transform: none; box-shadow: 0 4px 0 var(--ink); }
-.lb-btn:focus-visible { outline-color: #fff; border-radius: 50%; }
+.lb-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2f201a; }
+.lb-btn:disabled { opacity: 0.3; cursor: default; transform: none; box-shadow: 0 4px 0 #2f201a; }
+.lb-btn:focus-visible { outline-color: var(--milk); }
 .lb-close { top: 12px; right: 12px; }
 .lb-prev, .lb-next { top: 50%; margin-top: -24px; }
 .lb-prev { left: 14px; }
@@ -622,13 +996,212 @@ code {
 	padding: 14px 72px 20px; text-align: center; font-size: 0.95rem; line-height: 1.35;
 	pointer-events: none;
 }
-.lb-count { font: 700 0.9rem/1 "Courier New", Courier, monospace; letter-spacing: 0.04em; margin-right: 8px; color: #fff; }
-.lb-caption { color: #d8d2e6; }
-
+.lb-count { font: 400 0.7rem/1 var(--title); letter-spacing: 0.08em; margin-right: 10px; color: var(--honey); }
+.lb-caption { color: var(--butter); }
 @media (max-width: 760px) {
 	/* Phones swipe; the arrows move to the bottom corners, out of the picture. */
 	.lb-slide { padding: 64px 10px 96px; }
 	.lb-prev, .lb-next { top: auto; bottom: 16px; margin-top: 0; }
 	.lb-bar { padding: 0 72px 22px; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
 	.lb-caption { font-size: 0.85rem; }
+}
+
+/* ---- Tycoon's hero: the board hung over the city ------------------------ */
+.hero.city { padding-bottom: 0; background: #e7a593; }
+.hero.city::before {
+	inset: -5% -6%;
+	width: auto;
+	aspect-ratio: auto;
+	border-radius: 0;
+	box-shadow: none;
+	background: url(/img/tycoon-map.webp) center / cover no-repeat;
+	/* A tall phone hero enlarges the map a lot: keep its pixels square there. */
+	image-rendering: pixelated;
+}
+@media (min-width: 60rem) {
+	.hero.city::before { image-rendering: auto; }
+}
+.hero.city::after { position: relative; height: 0; }
+.hero.city .hero-grid { position: relative; max-width: 62rem; margin: 0 auto; padding-bottom: clamp(2.25rem, 7vw, 4rem); }
+@media (min-width: 60rem) {
+	.hero.city .hero-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+/* A screenshot as the phone it was taken on. */
+.phone {
+	width: min(15.5rem, 68vw);
+	margin: 0;
+	transform: rotate(2deg);
+}
+.phone img {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: var(--butter);
+	border: 4px solid var(--cocoa);
+	border-radius: 1.4rem;
+}
+
+/* ---- Idle's hero: the roof of 44 Maple, and the floors under it --------- */
+.hero.tower { padding-top: clamp(1.75rem, 6vw, 3rem); }
+.hero.tower::before { content: none; }
+.hero.tower .hero-grid { max-width: 68rem; margin: 0 auto; }
+.hero.tower .hero-side { justify-items: center; }
+.hero.tower .building { width: 100%; max-width: 38rem; margin: 0; }
+@media (min-width: 62rem) {
+	.hero.tower .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: end; }
+	.hero.tower .hero-side { align-self: center; padding-bottom: 3rem; }
+}
+/* The roofline: a water tower and the billboard. */
+.rooftop {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	height: 8.5rem;
+	padding: 0 clamp(1rem, 8vw, 4rem) 0 clamp(0.75rem, 6vw, 3rem);
+}
+/* The sun, behind the billboard. */
+.rooftop::before {
+	content: "";
+	position: absolute;
+	right: clamp(0.25rem, 3vw, 2rem);
+	bottom: 2.2rem;
+	width: 4.5rem;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #f3d9a0;
+	box-shadow: 0 0 0 0.7rem rgba(243, 217, 160, 0.4);
+}
+.tank {
+	position: relative;
+	width: 4.25rem;
+	height: 7.6rem;
+	/* legs and their cross brace */
+	background:
+		linear-gradient(var(--cocoa), var(--cocoa)) 18% 100% / 4px 2.9rem no-repeat,
+		linear-gradient(var(--cocoa), var(--cocoa)) 82% 100% / 4px 2.9rem no-repeat,
+		linear-gradient(var(--cocoa), var(--cocoa)) 50% calc(100% - 1.4rem) / 64% 4px no-repeat;
+}
+/* the barrel */
+.tank::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 1.5rem;
+	height: 3.3rem;
+	background: repeating-linear-gradient(#cfa377 0 0.9rem, #b98c61 0.9rem calc(0.9rem + 2px));
+	border: var(--line) solid var(--cocoa);
+	border-radius: 3px;
+}
+/* its pointed lid */
+.tank::after {
+	content: "";
+	position: absolute;
+	left: -0.35rem;
+	right: -0.35rem;
+	top: 0;
+	height: 1.6rem;
+	background: var(--cocoa);
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.billboard {
+	position: relative;
+	margin-bottom: 2.4rem;
+	padding: 0.5rem 0.9rem 0.45rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.5rem;
+	color: var(--brick-ink);
+	font: 400 clamp(0.95rem, 4.6vw, 1.3rem)/1.2 var(--title);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.billboard::before, .billboard::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	width: 4px;
+	height: 2.4rem;
+	background: var(--cocoa);
+}
+.billboard::before { left: 16%; }
+.billboard::after { right: 16%; }
+.hero.tower .wall { padding: 0; background-image: var(--bricks); background-size: 32px 32px; background-position: 0 0; background-repeat: repeat; }
+.floors { list-style: none; margin: 0; padding: 0; }
+.floors li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: clamp(0.6rem, 3vw, 1rem);
+	align-items: center;
+	padding: 0.9rem clamp(0.6rem, 3vw, 1rem);
+	border-bottom: 4px solid var(--cocoa);
+}
+/* A shopfront: the tenant in the window, under a striped awning. */
+.shop { position: relative; padding-top: 0.9rem; }
+.shop::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: -0.3rem;
+	right: -0.3rem;
+	height: 1.15rem;
+	background: repeating-linear-gradient(90deg, var(--awn, #bfe0b5) 0 0.75rem, var(--milk) 0.75rem 1.5rem);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.3rem 0.3rem 0.7rem 0.7rem;
+}
+.shop .face { width: clamp(4rem, 20vw, 6rem); height: clamp(4rem, 20vw, 6rem); border-radius: 0.5rem; }
+.floor-card {
+	min-width: 0;
+	padding: 0.7rem 0.8rem 0.8rem;
+	background: var(--butter);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 1.1rem;
+}
+.floor-card h3 { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; font-size: clamp(0.66rem, 3vw, 0.8rem); }
+.floor-card h3 span { flex: none; color: var(--cocoa-soft); }
+.floor-card p { margin: 0.5rem 0 0; color: var(--cocoa); font-size: 0.85rem; font-weight: 700; line-height: 1.35; }
+/* The racket's bar fills, pays, and starts again. */
+.bar {
+	display: block;
+	height: 1.5rem;
+	background: var(--milk);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 0.6rem;
+	overflow: hidden;
+}
+.bar i {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: var(--honey);
+	border-right: var(--line) solid var(--cocoa);
+	transform-origin: 0 50%;
+	transform: scaleX(var(--at, 0.6));
+	animation: fill var(--t, 4s) linear infinite;
+}
+@keyframes fill { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+	.bar i { animation: none; }
+}
+.floors li:last-child { border-bottom: 0; }
+
+/* The floors of 44 Maple, from the roof down: a number plate, the tenant,
+   the racket. */
+.rows.storeys > li { grid-template-columns: auto auto minmax(0, 1fr); }
+.storey {
+	display: grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	background: var(--honey);
+	border: var(--line) solid var(--cocoa);
+	border-radius: 50%;
+	font: 400 0.8rem/1 var(--title);
+}
+@media (max-width: 26rem) {
+	.rows.storeys > li { grid-template-columns: auto minmax(0, 1fr); }
+	.rows.storeys .face { display: none; }
 }

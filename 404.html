@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found &middot; Tiny Landlord</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#221c2e">
+<meta name="theme-color" content="#f6e8d6">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/classic-icon-32.png">
 <link rel="apple-touch-icon" href="/img/classic-icon-180.png">
+<link rel="preload" href="/fonts/kenney-future.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/nav.js" defer></script>
 </head>
@@ -26,17 +28,19 @@
 	</div>
 </header>
 <main class="doc center" id="main">
-	<div class="card" role="presentation" style="margin-top:3rem">
-		<p class="from">Apartment 404 &middot; Nobody</p>
-		<p class="ask">&ldquo;This unit has never been let. There is no page here, and there never was.&rdquo;</p>
-		<p class="swipes"><span class="no">&larr; Shrug</span> <span class="yes">Go home &rarr;</span></p>
-	</div>
+	<article class="tl-card">
+		<span class="tile"><img class="face" src="/img/portraits/moving_box.png" alt="" width="32" height="32"></span>
+		<p class="name">Nobody</p>
+		<span class="apt">Apt 404</span>
+		<p class="text">&ldquo;This unit has never been let. There is no page here, and there never was.&rdquo;</p>
+		<a class="btn" href="/">Go home</a>
+	</article>
 	<h1>404</h1>
-	<p class="lede" style="color:var(--ink-soft)">That page isn&rsquo;t on the lease. Try one of these buildings:</p>
-	<ul class="family" style="text-align:left">
-		<li><a class="fam" href="/"><img src="/img/classic-icon-180.png" alt="" width="56" height="56"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small></span></a><a class="get" href="/#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
-		<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="/tycoon/#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
-		<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="/idle/#get" data-ios="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle">Get it</a></li>
+	<p class="lede">That page isn&rsquo;t on the lease. Try one of these buildings:</p>
+	<ul class="family">
+		<li><a class="fam" href="/"><img src="/img/classic-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small></span></a><a class="get" href="/#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
+		<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="/tycoon/#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
+		<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="/idle/#get" data-ios="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle">Get it</a></li>
 	</ul>
 </main>
 
@@ -88,7 +92,7 @@
 				<a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>
 			</div>
 		</div>
-		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span> <span class="tm">Set in Kenney Future by Kenney and Atkinson Hyperlegible by Braille Institute of America. <a href="/fonts/README.txt">Font credits and licences</a></span></p>
 	</div>
 </footer>
 </body>

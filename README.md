@@ -6,12 +6,53 @@ released** (on Google Play since 2026-10-29, on the App Store since
 2026-12-13): "Out now on iOS and Android", the two store badges in each
 hero and About section, one download button in each header and on each
 family-list card, and a download list per store in the footer (see "Store
-links"). The Tycoon page also has screenshots with a full-screen viewer.
+links"). Each game page has its store screenshots with a full-screen
+viewer, and the home page has a sample deck of eight real cards to swipe
+and the tenants.
 One privacy policy per app for Google Play, the App Store and AdMob (each
 covers its in-app purchases), and one terms and conditions page per app.
-No playable port.
+No playable port: the sample deck is a taste, not the game.
 
-Plain static files, no build step, no third-party requests.
+Plain static files, no build step, no third-party requests (the two fonts
+are served from `fonts/`).
+
+## The look: Brick & Butter (since 2026-12-19)
+
+The site wears the game's own skin, as if the game's menu had opened in a
+browser. It was chosen on 2026-12-19 from ten directions built as full
+running copies (playbook §11, "Choosing a new look").
+
+- **Colours** (the tokens at the top of `style.css`, the game's palette):
+  butter `#FBEED3` panels on a `#F6E8D6` page, cocoa `#5C4238` text and
+  outlines, brick `#E07A5F` walls, honey `#E9B44C` for anything you press.
+  The four needle colours (cash honey, happiness `#F2789F`, reputation
+  `#7FB069`, weirdness `#9A7BD0`) appear on the needles only.
+- **Rules of the look** (the comment at the top of `style.css`): one
+  outline weight in cocoa on every surface, one shadow (a solid cocoa edge
+  under things you can press or grab), Kenney Future for titles, names and
+  buttons, Atkinson Hyperlegible for reading text.
+- **Fonts**: the classic game's own two files, converted to WOFF2 by
+  `tools/build-art.sh` and served from `fonts/` with their licence texts
+  (Kenney Future, CC0; Atkinson Hyperlegible, SIL OFL 1.1) and a credits
+  file, `fonts/README.txt`. The footer of every live page names both faces
+  and links to that file. Kenney Future has Latin-1 letters only and no
+  en dash or arrows: draw such marks in CSS or SVG.
+- **Each game's hero**: the classic's is the brick front of 44 Maple with
+  the signboard, the store badges and the sample deck on it; the Tycoon's is
+  the signboard hung over the city map; Idle's is the building with its
+  first four floors as rows.
+- **The sample deck** (`deck.js`, `deck-cards.js`): eight real cards with
+  the game's own text, choices and effects. A run is six cards: the first
+  is always the card written in `index.html` (what a visitor without
+  JavaScript sees), the rest are drawn at random. Drag, the two buttons or
+  the arrow keys answer a card, and the four medallions fill and empty as
+  in the game. `deck.js` holds no looks: it sets `data-` attributes and CSS
+  variables that `style.css` draws.
+- The tenants' portraits are the game's 32x32 pixel art, enlarged with
+  `image-rendering: pixelated`. Facts on the pages come from the games'
+  data files (`data/tenants.json`, `data/cards/`, Idle's
+  `data/idle/economy.json` and `data/i18n/en/ui.json`): check them there
+  before changing a name, a quote or a number.
 
 ## One franchise, one site (rule)
 
@@ -37,8 +78,8 @@ not a new domain or a `<game>.tiny-landlord.com` subdomain.
 
 ## Navigation (the same three blocks on every page)
 
-1. **Games bar** (`<nav class="games" id="top">`, dark): the three games
-   with their icons. The current game is `aria-current="page"` on its own
+1. **Games bar** (`<nav class="games" id="top">`): the three games as
+   tabs with their icons. The current game is `aria-current="page"` on its own
    page and `aria-current="true"` on its policy and its terms.
 2. **Page header** (`<header class="top">`, sticky): the game's brand, the
    page's section links (`<nav class="sections">`, in-page `#anchors` plus
@@ -75,8 +116,10 @@ Where they are on a page:
   `img/google-play.png`. The stores' rules, which `style.css` ("Store
   badges") follows: both badges the same height, the App Store badge
   first, clear space of a quarter of the badge height around it, never
-  under 40 px tall. The pair shrinks together to stay on one row and
-  stacks on a 320 px screen. The hero's pair is `id="get"`.
+  under 40 px tall. The pair shrinks together to stay on one row, down to
+  44 px tall, and stacks below that: on a 320 px screen everywhere, and
+  under 375 px in the home page's hero, where the badges sit on the
+  building. The hero's pair is `id="get"`.
 - **One download button** (`.get`) in each header and on each family-list
   card: "Get the game" / "Install" / "Get it". There is room for one
   button there, so it carries both addresses (`data-ios`, `data-android`)
@@ -107,11 +150,11 @@ change to those is made on them too. Their archived versions
 - Each page uses its own game's favicon and share image.
 
 ```
-index.html                  classic game + family hub: hero, the game, the stats, about, the Tiny Landlord games
+index.html                  classic game + family hub: hero with the sample deck, screenshots, the game, the needles, the tenants, about, the Tiny Landlord games
 privacy/index.html          classic policy, served at /privacy/
 tycoon/index.html           Tiny Landlord: Tycoon (released): hero, screenshots, the game, the city, every day, endings, free to play, about
 tycoon/privacy/index.html   Tycoon policy, served at /tycoon/privacy/
-idle/index.html             Tiny Landlord: Idle coming-soon page
+idle/index.html             Tiny Landlord: Idle (released): hero, screenshots, the game, the floors, the street, about
 idle/privacy/index.html     Idle policy, served at /idle/privacy/
 terms/index.html            classic terms and conditions, served at /terms/
 tycoon/terms/index.html     Tycoon terms, served at /tycoon/terms/
@@ -120,9 +163,16 @@ idle/terms/index.html       Idle terms, served at /idle/terms/
 style.css                   one stylesheet for every page
 nav.js                      store links for the visitor's device, sticky-header anchor offset and the section highlight (every page)
 lightbox.js                 screenshot viewer, copied from mooddude.app: each .shots link opens a swipeable full-screen carousel
-img/                        per-game icons, the Tycoon's screenshots and share card, the two store badges (see "Art" below)
-tools/build-art.sh          rebuilds the game images from the game repos (--capture re-renders the Tycoon's first)
+deck.js                     the home page's sample deck: drag, buttons, arrow keys, the four needles (no looks: data- attributes and CSS variables)
+deck-cards.js               the sample deck's eight cards, copied from the classic game's data
+fonts/                      Kenney Future and Atkinson Hyperlegible as WOFF2, their licence texts, README.txt (credits)
+img/                        per-game icons, screenshots and share cards, the Tycoon's city map, portraits, mood badges, the two store badges (see "Art" below)
+tools/build-art.sh          rebuilds the game images and the fonts from the game repos (--capture re-renders the Tycoon's first)
 tools/mobile-check.mjs      the playbook §11 phone check on all ten pages
+tools/use-check.mjs         uses the pages as a visitor does: the sample deck, the screenshot viewer, the header's store button
+tools/link-check.mjs        every address the site gives to one of its own files leads to a file (pages, stylesheet, sitemap, the deck's faces)
+tools/screenshots.mjs       pictures of each page at a computer and a phone size, with every console error and failed request
+tools/proposals/            trying a new look as full running copies: serve.py, gallery.py, gallery-shots.mjs, getfont.py, BRIEF.md (see "Trying a new look")
 tools/policy.mjs            privacy policy versions: list, date (first publication), new, check
 tools/terms.mjs             terms and conditions versions: list, new, check
 app-ads.txt                 AdMob authorised-seller line for all three apps (same eiilo publisher as the other games)
@@ -149,16 +199,44 @@ tools/build-art.sh              # convert what is in the games' store/ folders
 tools/build-art.sh --capture    # first re-render the Tycoon's Play screenshots and feature graphic from the current game
 ```
 
+A game's screenshots are captured again in its own repo, by the command in
+the header of its `store/screenshots/capture.gd` (Godot 4.7 and a display;
+the game runs on a throwaway save, never the player's):
+
+```sh
+godot --audio-driver Dummy --disable-vsync --path ../tiny-landlord -s store/screenshots/capture.gd -- --no-ads
+godot --audio-driver Dummy --disable-vsync --path ../tiny-landlord-idle --resolution 1080x1920 -s store/screenshots/capture.gd -- --no-ads
+```
+
+Copy the old set aside first and put the two side by side before building:
+a capture can come out wrong (the Tycoon's of 2026-12-19, in the TODO
+list), and one whose content changed needs its alt text here changed too.
+
 - Icons: each game's `store/general/icon_512.png` (the Play listing icon)
   as `img/<game>-icon-512.png` (JSON-LD), `-180.png` (apple-touch-icon,
   hero, games bar, family list) and `-32.png` (favicon).
-- Tycoon screenshots: the Play listing's `store/screenshots/[1-7]_*.png`
-  (rendered by the game's `store/screenshots/capture.gd`, fixed seed) as
-  `img/tycoon-shot-N.webp` (1080x1920, opened by the viewer) and
-  `img/tycoon-shot-N-sm.webp` (360x640, the strip and the hero's srcset).
-  If the listing's shots change in number or content, update the
-  `.shots` captions and alt texts, the JSON-LD `screenshot` list and the
+- Screenshots: each game's Play listing shots (`store/screenshots/`, six
+  for the classic, seven for the Tycoon, eight for Idle, rendered by each
+  game's `store/screenshots/capture.gd`) as `img/<game>-shot-N.webp`
+  (1080x1920, opened by the viewer) and `img/<game>-shot-N-sm.webp`
+  (360x640, the strip and the Tycoon hero's srcset), `<game>` being
+  `classic`, `tycoon` or `idle`.
+  If a listing's shots change in number or content, update that page's
+  `.shots` captions and alt texts, its JSON-LD `screenshot` list and the
   sitemap's `image:image` entries.
+- `img/tycoon-map.webp`: the city behind the Tycoon's hero, 1600 px wide,
+  from the frame the game captures for its feature graphic
+  (`store/screenshots/raw/feature.png`). About 210 KB: keep a hero image
+  under 300 KB.
+- `img/portraits/` and `img/emotes/`: the 32x32 faces and the mood badges
+  the pages and the sample deck use, copied from the game as they are. The
+  script lists them by name (`FACES`, `CARD_FACES`): a face added to a page
+  or a card added to `deck-cards.js` is added there too, or it is a broken
+  image: `node tools/link-check.mjs` finds it, a deck card's blink and mood
+  face included, and lists the images nothing uses any more.
+- `img/tycoon-icon-halloween.png`: the Tycoon's Halloween icon, for its
+  "Seasons" row.
+- `fonts/*.woff2` and the two licence texts: see "The look".
 - `img/social.png`, `img/social-idle.png`, `img/social-tycoon.png`: each
   game's 1200x630 share card (`og:image`, the picture a chat or social app
   shows with a link to that game's page), made from its Play feature
@@ -194,17 +272,49 @@ throwaway save and trophy store, so the player's files are never touched.
       named a file that returned 404, so their links were shared without a
       picture. After a deploy that changes a card, re-scrape the page in
       Facebook's Sharing Debugger.
-- [ ] Screenshots on the classic and Idle pages once their store
-      screenshots are final, the Tycoon's way (`.shots` strip,
-      `lightbox.js`, JSON-LD `screenshot`, sitemap `image:image`).
-- [ ] Mobile check at 320, 390 and 412 px wide before every deploy:
-      `tools/mobile-check.mjs` (usage in its header) fails on sideways
-      scroll, a broken image or a tap target under 44 px. Last passed
-      2026-10-29 on all seven pages of then (the three terms pages were
-      added on 2026-11-14). Look at its screenshots too.
-- [ ] Validate: `xmllint --noout sitemap.xml`, parse the JSON-LD on every
-      page, `node tools/policy.mjs check`, `node tools/terms.mjs check`. Bump `lastmod` in the sitemap
-      whenever a page changes.
+- [x] Screenshots on the classic and Idle pages, the Tycoon's way (`.shots`
+      strip, `lightbox.js`, JSON-LD `screenshot`, sitemap `image:image`):
+      added on 2026-12-19.
+- [x] Every screenshot shows the game as it is (2026-12-19). The classic's
+      and Idle's were captured again that day by running each game's
+      `store/screenshots/capture.gd` (see "Art"): Idle's still showed
+      floor 2 under its old name, the classic's menu had no Store button
+      yet. The Tycoon's are its repo's set of 2026-10-29, which the site
+      had missed by two hours.
+- [ ] The Tycoon's capture needs staging again in the game repo before its
+      screenshots can be renewed. Run on 2026-12-19, it photographs the
+      city in debt (-$167,148: seed 3 no longer ends "in the black" as
+      `capture.gd` says) and in the winter dress the game wears in December
+      (snow, lights, a snowman button). That run was thrown away.
+- [x] The classic's and Idle's new screenshots are also their Play
+      listings': committed and pushed in each game repo
+      (`store/screenshots/`) and uploaded to Play Console on 2026-12-19,
+      in order, in place of the October sets. Both listings were sent for
+      review that day (one change each, "Change Phone screenshots").
+      Idle's fourth now shows Stan the Super's request (the Play run
+      takes whichever card the knock deals).
+- [ ] Idle's App Store screenshots (`store/apple/screenshots/` in its
+      repo, captured 2026-11-28) still name floor 2 "Rain-Barrel
+      Vintages" on two of nine (`01_tap`, `03_upgrades`), at both sizes.
+      A live iOS version's screenshots cannot be edited: capture both
+      Apple sets again and upload them with the next iOS version. The
+      classic's Apple set was compared with a fresh run on 2026-12-19 and
+      is current.
+- [ ] Before every deploy, with the site served locally (`PLAYWRIGHT` and
+      `CHROMIUM` as in the header of `tools/mobile-check.mjs`):
+      - `node tools/mobile-check.mjs http://localhost:8000`: 320, 390 and
+        412 px wide; fails on sideways scroll, a broken image or a tap
+        target under 44 px. Look at its screenshots too.
+      - `node tools/use-check.mjs http://localhost:8000`: the sample deck,
+        the screenshot viewer and the header's store button, at a computer
+        and a phone size.
+      - `node tools/screenshots.mjs http://localhost:8000`: pictures to
+        look at; it must print no console error and no failed request.
+      All three last passed on 2026-12-19, in the Brick & Butter look.
+- [ ] Validate: `node tools/link-check.mjs`, `xmllint --noout sitemap.xml`,
+      parse the JSON-LD on every page, `node tools/policy.mjs check`,
+      `node tools/terms.mjs check`. Bump `lastmod` in the sitemap whenever
+      a page changes.
 
 ## Privacy policies
 
@@ -307,6 +417,32 @@ the trader; `check` fails while any is left. The pages are dated
 may be moved by hand to the real first-publication date (the
 `<time class="effective">` datetime and text, the `(this version)` row
 and the sitemap `lastmod`).
+
+## Trying a new look
+
+A new look is chosen from full running copies of the site, not from
+mock-ups (playbook §11, "Choosing a new look"). The tools are in
+`tools/proposals/`; each says how to run it in its header.
+
+1. Make `proposals/` at the root and add it to `.gitignore` first: on
+   Pages, what is in `main` is served.
+2. `proposals/_base/`: a copy of the site with the content every direction
+   will share, checked once. Then one copy per direction,
+   `proposals/NN-slug/`, built from the brief (`BRIEF.md`, the one of the
+   2026-12-19 round, to be brought up to date). `getfont.py` fetches a
+   typeface to host, with its licence.
+3. `python3 tools/proposals/serve.py` serves each copy from the root of its
+   own port (8101 for `01-*`, and so on; the chooser on 8100, `_base` on
+   8111), since the links are root-absolute.
+4. Check each copy on its port with `tools/mobile-check.mjs`,
+   `tools/use-check.mjs` and `tools/screenshots.mjs`.
+5. `node tools/proposals/gallery-shots.mjs`, then
+   `python3 tools/proposals/gallery.py`: the chooser page at
+   `http://localhost:8100/`.
+6. Apply the chosen copy by list (pages, stylesheet, scripts, fonts, only
+   the images in use), never the archived policy and terms versions; put
+   every new image in `tools/build-art.sh`; run every check on the real
+   site; then delete `proposals/` and its `.gitignore` lines.
 
 ## Run locally
 

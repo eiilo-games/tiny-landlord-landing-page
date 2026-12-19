@@ -7,7 +7,7 @@
 <meta name="description" content="Run a weird apartment building one swipe at a time. The ghost in 3B wants the rent lowered — allow? A text-based simulation by eiilo games, free on the App Store and Google Play.">
 <link rel="canonical" href="https://tiny-landlord.com/">
 <meta name="apple-itunes-app" content="app-id=6840363268">
-<meta name="theme-color" content="#221c2e">
+<meta name="theme-color" content="#f6e8d6">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/classic-icon-32.png">
 <link rel="apple-touch-icon" href="/img/classic-icon-180.png">
 <meta property="og:title" content="Tiny Landlord">
@@ -52,6 +52,14 @@
 			"operatingSystem": "Android, iOS",
 			"applicationCategory": "GameApplication",
 			"image": "https://tiny-landlord.com/img/classic-icon-512.png",
+				"screenshot": [
+					"https://tiny-landlord.com/img/classic-shot-1.webp",
+					"https://tiny-landlord.com/img/classic-shot-2.webp",
+					"https://tiny-landlord.com/img/classic-shot-3.webp",
+					"https://tiny-landlord.com/img/classic-shot-4.webp",
+					"https://tiny-landlord.com/img/classic-shot-5.webp",
+					"https://tiny-landlord.com/img/classic-shot-6.webp"
+				],
 			"installUrl": [
 				"https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord",
 				"https://apps.apple.com/app/tiny-landlord/id6840363268"
@@ -63,8 +71,13 @@
 	]
 }
 </script>
+<link rel="preload" href="/fonts/kenney-future.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/nav.js" defer></script>
+<script src="/lightbox.js" defer></script>
+<script src="/deck-cards.js" defer></script>
+<script src="/deck.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,8 +94,10 @@
 	<div class="inner">
 		<a class="brand" href="/">TINY LANDLORD</a>
 		<nav class="sections" aria-label="On this page">
+			<a href="#screens">Screenshots</a>
 			<a href="#game">The game</a>
 			<a href="#stats">The needles</a>
+			<a href="#tenants">The tenants</a>
 			<a href="#about">About</a>
 			<a href="#games">All games</a>
 			<a href="/privacy/">Privacy</a>
@@ -94,65 +109,143 @@
 
 <main id="main">
 <section class="hero" id="top-of-page">
-	<div class="inner">
-		<img class="icon" src="/img/classic-icon-180.png" alt="" width="96" height="96">
-		<p class="kicker">Out now on iOS and Android</p>
-		<h1>Tiny Landlord</h1>
-		<p class="lede">Run a weird apartment building one swipe at a time. Every tenant wants something. Every answer costs you somewhere else.</p>
-		<div class="card" role="img" aria-label="A sample request card: the ghost in 3B wants the rent lowered. Swipe left to refuse, right to allow.">
-			<span class="flat" aria-hidden="true">3B</span>
-			<p class="from">Apartment 3B &middot; The Ghost</p>
-			<p class="ask">&ldquo;I have haunted this unit since 1974. I feel that entitles me to a modest discount.&rdquo;</p>
-			<p class="swipes"><span class="no">&larr; Refuse</span> <span class="yes">Allow &rarr;</span></p>
+	<div class="building">
+		<div class="roof" aria-hidden="true"></div>
+		<div class="wall">
+			<div class="hero-grid">
+				<div class="hero-side">
+					<div class="signboard">
+						<h1><span class="tiny">Tiny</span> <span class="big">Landlord</span></h1>
+						<p class="lede">Run a weird apartment building one swipe at a time. Every tenant wants something. Every answer costs you somewhere else.</p>
+					</div>
+					<div class="plate">
+						<p class="out">Out now on iOS and Android</p>
+						<div class="stores" id="get">
+							<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40"></a>
+							<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80"></a>
+						</div>
+						<p class="fine">Free, by eiilo games. Contains ads and optional in-app purchases.</p>
+					</div>
+				</div>
+				<div class="deck" data-deck data-deck-limit="6">
+					<div class="hud">
+						<div class="needles" role="group" aria-label="The four needles">
+							<span class="medal" data-needle="cash" role="meter" aria-label="Cash" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span>
+							<span class="medal" data-needle="happy" role="meter" aria-label="Happiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span>
+							<span class="medal" data-needle="rep" role="meter" aria-label="Reputation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span>
+							<span class="medal" data-needle="weird" role="meter" aria-label="Weirdness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span>
+						</div>
+						<p class="day" data-deck-day>Day 1</p>
+					</div>
+					<div class="stage">
+						<article class="tl-card" data-deck-card data-mood="smug">
+							<span class="tile"><img class="face" data-card-portrait src="/img/portraits/ghost_3b.png" alt="" width="32" height="32"></span>
+							<p class="name" data-card-name>The Ghost of 3B</p>
+							<span class="apt" data-card-apt>Apt 3B</span>
+							<p class="text" data-card-text>I use no hot water. I generate my own cold. Surely that earns a deceased-tenant discount on the rent?</p>
+							<div class="choices">
+								<button type="button" data-choice="left">Charge full rent</button>
+								<button type="button" data-choice="right">Give a discount</button>
+							</div>
+						</article>
+						<div class="deck-end" data-deck-end tabindex="-1" hidden>
+							<p class="title">Day <span data-deck-days>6</span></p>
+							<p>The building is still standing. The other tenants are waiting in the game.</p>
+							<a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><span class="long">Get the game</span><span class="short">Install</span></a>
+							<button class="btn plain" type="button" data-deck-restart>Deal again</button>
+						</div>
+					</div>
+					<p class="log" data-deck-log aria-live="polite"></p>
+				</div>
+			</div>
 		</div>
-		<div class="stores" id="get">
-			<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40"></a>
-			<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80"></a>
-		</div>
-		<p class="fine">Free, by eiilo games. Contains ads and optional in-app purchases.</p>
+		<div class="lobby" aria-hidden="true"><span class="door"></span></div>
+	</div>
+</section>
+
+<section class="section" id="screens">
+	<div class="inner wide">
+		<h2>Take a look around</h2>
+		<figure class="shots" data-title="Tiny Landlord">
+			<a href="/img/classic-shot-1.webp"><img src="/img/classic-shot-1-sm.webp" alt="The Ghost of 3B asks for a deceased-tenant discount: charge full rent, or give a discount." width="360" height="640" loading="lazy"><span>A tenant at the door</span></a>
+			<a href="/img/classic-shot-2.webp"><img src="/img/classic-shot-2-sm.webp" alt="Madame Pigeon offers gossip about the man from the city, for a small bag of seed." width="360" height="640" loading="lazy"><span>The pigeons heard something</span></a>
+			<a href="/img/classic-shot-3.webp"><img src="/img/classic-shot-3-sm.webp" alt="Day 64, at dusk: the Basement Thing asks for one extension cord under Door 0, for a lamp." width="360" height="640" loading="lazy"><span>Door 0, day 64</span></a>
+			<a href="/img/classic-shot-4.webp"><img src="/img/classic-shot-4-sm.webp" alt="An ending, Crossed Over: you followed the ghost into the light. Days survived: 52, a new best." width="360" height="640" loading="lazy"><span>One of the endings</span></a>
+			<a href="/img/classic-shot-5.webp"><img src="/img/classic-shot-5-sm.webp" alt="The ledger: the objectives done so far and the endings found." width="360" height="640" loading="lazy"><span>The ledger</span></a>
+			<a href="/img/classic-shot-6.webp"><img src="/img/classic-shot-6-sm.webp" alt="The main menu: the building, five of its tenants, Play, and a best of 52 days." width="360" height="640" loading="lazy"><span>The front door</span></a>
+		</figure>
+		<p class="hint">Tap a screenshot to see it full size.</p>
 	</div>
 </section>
 
 <section class="section" id="game">
 	<div class="inner">
-		<h2>One building, one thumb, many regrets!</h2>
-		<p>Tiny Landlord is a text-based simulation in the swipe-a-card style: draw a tenant request, swipe to accept or refuse, watch the consequences compound. One in-game day takes about thirty seconds, and a good decision on Tuesday is a flooded basement on Friday.</p>
-		<p>Your score is the number of days you keep the building standing. The run ends at bankruptcy, revolt, condemnation&hellip; or when the building stops being entirely yours.</p>
+		<div class="panel">
+			<h2>One building, one thumb, many regrets<span class="bang">!</span></h2>
+			<p>Tiny Landlord is a text-based simulation in the swipe-a-card style: draw a tenant request, swipe to accept or refuse, watch the consequences compound. One in-game day takes about thirty seconds, and a good decision on Tuesday is a flooded basement on Friday.</p>
+			<p>Your score is the number of days you keep the building standing. The run ends at bankruptcy, revolt, condemnation&hellip; or when the building stops being entirely yours.</p>
+		</div>
 	</div>
 </section>
 
-<section class="section alt" id="stats">
+<section class="section" id="stats">
 	<div class="inner">
 		<h2>Four needles to keep off the floor</h2>
-		<ul class="stats">
-			<li><b>Cash</b>Rent comes in, repairs go out, and the ghost wants a discount.</li>
-			<li><b>Happiness</b>Unhappy tenants revolt. Happy tenants invite friends. Both are problems.</li>
-			<li><b>Reputation</b>Inspectors, newspapers and the neighbourhood gossip are all watching.</li>
-			<li><b>Weirdness</b>A little keeps things interesting. Too much, and the laundry room grows a portal.</li>
+		<ul class="rows">
+			<li><span class="medal" data-stat="cash" style="--v:62" aria-hidden="true"></span><div><h3>Cash</h3><p>Rent comes in, repairs go out, and the ghost wants a discount.</p></div></li>
+			<li><span class="medal" data-stat="happy" style="--v:48" aria-hidden="true"></span><div><h3>Happiness</h3><p>Unhappy tenants revolt. Happy tenants invite friends. Both are problems.</p></div></li>
+			<li><span class="medal" data-stat="rep" style="--v:71" aria-hidden="true"></span><div><h3>Reputation</h3><p>Inspectors, newspapers and the neighbourhood gossip are all watching.</p></div></li>
+			<li><span class="medal" data-stat="weird" style="--v:36" aria-hidden="true"></span><div><h3>Weirdness</h3><p>A little keeps things interesting. Too much, and the laundry room grows a portal.</p></div></li>
+		</ul>
+	</div>
+</section>
+
+<section class="section" id="tenants">
+	<div class="inner wide">
+		<h2>The tenants</h2>
+		<p class="intro">Most of them are in the building on day one. The rest move in the longer you last.</p>
+		<ul class="roster">
+			<li><img class="face" src="/img/portraits/slime_family.png" alt="" width="32" height="32" loading="lazy"><h3>The Slime Family</h3><span class="apt">Apt 2A</span><p>Five mint blobs, one bow each. Endlessly agreeable, structurally alarming.</p><p class="line">&ldquo;Hello. We are very normal. Five of us, in bows, wobbling only a little. May we move in?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/ghost_3b.png" alt="" width="32" height="32" loading="lazy"><h3>The Ghost of 3B</h3><span class="apt">Apt 3B</span><p>Died in 3B, stayed for the rent control. Impeccable manners.</p><p class="line">&ldquo;Don&rsquo;t be alarmed. I died in 3B, but I kept the lease. Rent control, you see. Will you honor it?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/madame_pigeon.png" alt="" width="32" height="32" loading="lazy"><h3>Madame Pigeon</h3><span class="apt">Apt 4F</span><p>Pigeons as curlers. The birds report to her; she reports to no one.</p><p class="line">&ldquo;These eleven are with me. They walk in single file. You will not be charging them a deposit, I trust?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/wendell.png" alt="" width="32" height="32" loading="lazy"><h3>Wendell, Retired Wizard</h3><span class="apt">Apt 5C</span><p>Cardigan over robes. Fixes anything, strangely.</p><p class="line">&ldquo;Hello, hello! I&rsquo;m retired. Mostly. The teapot growls, by the way. Just ignore it.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/dr_fang.png" alt="" width="32" height="32" loading="lazy"><h3>Dr. Fang</h3><span class="apt">Apt 4B</span><p>A vampire who insists he is a dentist. The head mirror convinces nobody.</p><p class="line">&ldquo;Good evening. My card: DENTIST. I see patients at night. For strictly dental reasons.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/fernando.png" alt="" width="32" height="32" loading="lazy"><h3>Fernando the Ficus</h3><span class="apt">Lobby</span><p>The lobby plant. Has heard every conversation in the building since 1987.</p><p class="line">&ldquo;Ahem. Down here. I&rsquo;ve been in this lobby since 1987. I&rsquo;ve heard EVERYTHING. Water on Thursdays, please.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/ricky.png" alt="" width="32" height="32" loading="lazy"><h3>Ricky, Union Rep</h3><span class="apt">Basement office</span><p>Raccoon, tie, clipboard. His compromises are annoyingly fair.</p><p class="line">&ldquo;Evening. Tenants&rsquo; union, basement desk, real tie. First item on the agenda: I live here now. Will management recognize us?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/grandma_mittens.png" alt="" width="32" height="32" loading="lazy"><h3>Grandma Mittens</h3><span class="apt">Apt 2B</span><p>Declares four cats on the lease. Has forty. Knits bribes of terrifying quality.</p><p class="line">&ldquo;Lease signed, dear! Pets: four (4) cats. Never mind the forty eyes blinking in the moving boxes. That&rsquo;s yarn.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/ferdinand.png" alt="" width="32" height="32" loading="lazy"><h3>Ferdinand the Frog</h3><span class="apt">Apt 1A</span><p>Umbrella open indoors, rent paid early. The building&rsquo;s conscience.</p><p class="line">&ldquo;Good day. I pay on the first, I mind my business, and I always know when rain is coming. May I move in?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/stan_super.png" alt="" width="32" height="32" loading="lazy"><h3>Stan the Super</h3><span class="apt">Basement 2</span><p>Fixes things before they break. Bills for it afterwards.</p><p class="line">&ldquo;Fixed your doorbell. It was going to start buzzing Thursday. Never heard it buzz? That&rsquo;s the point. Now, my fee.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/gary.png" alt="" width="32" height="32" loading="lazy"><h3>Gary, Night-Shift Werewolf</h3><span class="apt">Apt 3A</span><p>Delivery job, flawless record, very sorry about the full moons.</p><p class="line">&ldquo;Hi! Gary. Night shifts at the delivery depot. Sorry, too much grip. Heads up: I&rsquo;m&hellip; loud. Monthly. Can I get the lease?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/unit_7.png" alt="" width="32" height="32" loading="lazy"><h3>Unit-7</h3><span class="apt">Apt 6A</span><p>A robot optimizing its rent toward zero. Files complaints about itself.</p><p class="line">&ldquo;LEASE SIGNED. I HAVE ALSO FILED THREE COMPLAINTS ABOUT MYSELF. PROACTIVE. HERE THEY ARE. PLEASE REVIEW AT YOUR CONVENIENCE.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/bee_collective.png" alt="" width="32" height="32" loading="lazy"><h3>The Bee Collective</h3><span class="apt">Roof</span><p>Forty thousand tenants, one lease, signed in wax.</p><p class="line">&ldquo;We opened the roof door ourselves. Forty thousand tenants, one lease. Already signed, in wax, in triplicate.&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/mushroom_family.png" alt="" width="32" height="32" loading="lazy"><h3>The Mushroom Family</h3><span class="apt">Apt 1B</span><p>Grew in the damp; now they vote in building meetings.</p><p class="line">&ldquo;You never rented out 1B, so we moved in. A family of waist-high mushrooms. We&rsquo;ve hung curtains! Could we pay in produce?&rdquo;</p></li>
+			<li><img class="face" src="/img/portraits/basement_thing.png" alt="" width="32" height="32" loading="lazy"><h3>The Basement Thing</h3><span class="apt">Door 0</span><p>Polite beyond reproach. Pays in antique coins. Please do not open Door 0.</p><p class="line">&ldquo;GREETINGS, LANDLORD. I LIVE BEHIND THE BASEMENT DOOR MARKED 0. I SHOULD LIKE TO FORMALIZE MY TENANCY. THE THING BELOW.&rdquo;</p></li>
 		</ul>
 	</div>
 </section>
 
 <section class="section" id="about">
 	<div class="inner">
-		<h2>About</h2>
-		<p>Tiny Landlord is made by eiilo, a small independent studio, in Godot. It is free on the App Store and Google Play, with ads and optional in-app purchases, and a days-survived leaderboard and achievements through Game Center on iPhone and iPad and Google Play Games on Android. How the app handles data is in its <a href="/privacy/">privacy policy</a>.</p>
-		<p>Want to suggest a tenant? Write to <a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>.</p>
-		<div class="stores">
-			<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40" loading="lazy"></a>
-			<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80" loading="lazy"></a>
+		<div class="panel">
+			<h2>About</h2>
+			<p>Tiny Landlord is made by eiilo, a small independent studio, in Godot. It is free on the App Store and Google Play, with ads and optional in-app purchases, and a days-survived leaderboard and achievements through Game Center on iPhone and iPad and Google Play Games on Android. How the app handles data is in its <a href="/privacy/">privacy policy</a>.</p>
+			<p>Want to suggest a tenant? Write to <a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>.</p>
+			<div class="stores">
+				<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord/id6840363268"><img src="/img/app-store.svg" alt="Download Tiny Landlord on the App Store" width="120" height="40" loading="lazy"></a>
+				<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord"><img src="/img/google-play.png" alt="Get Tiny Landlord on Google Play" width="270" height="80" loading="lazy"></a>
+			</div>
 		</div>
 	</div>
 </section>
 
-<section class="section alt" id="games">
+<section class="section" id="games">
 	<div class="inner">
 		<h2>The Tiny Landlord games</h2>
-		<p>Same building, same tenants, three ways to be their landlord. The ghost in 3B is in all of them. All three are free on the App Store and Google Play.</p>
+		<p class="intro">Same building, same tenants, three ways to be their landlord. The ghost in 3B is in all of them. All three are free on the App Store and Google Play.</p>
 		<ul class="family">
-			<li><a class="fam" href="#game" aria-current="page"><img src="/img/classic-icon-180.png" alt="" width="56" height="56"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small><span class="here">You are here</span></span></a><a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
-			<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="/tycoon/#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
-			<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="/idle/#get" data-ios="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle">Get it</a></li>
+			<li><a class="fam" href="#game" aria-current="page"><img src="/img/classic-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small><span class="here">You are here</span></span></a><a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
+			<li><a class="fam" href="/tycoon/"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small></span></a><a class="get" href="/tycoon/#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
+			<li><a class="fam" href="/idle/"><img src="/img/idle-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Idle</b><small>Every tenant runs a racket. Open their floors and take a cut.</small></span></a><a class="get" href="/idle/#get" data-ios="https://apps.apple.com/app/tiny-landlord-idle/id6840363431" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.idle" aria-label="Get Tiny Landlord: Idle">Get it</a></li>
 		</ul>
 	</div>
 </section>
@@ -206,7 +299,7 @@
 				<a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>
 			</div>
 		</div>
-		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span> <span class="tm">Set in Kenney Future by Kenney and Atkinson Hyperlegible by Braille Institute of America. <a href="/fonts/README.txt">Font credits and licences</a></span></p>
 	</div>
 </footer>
 </body>

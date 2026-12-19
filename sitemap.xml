@@ -5,14 +5,20 @@
 		<lastmod>2026-12-19</lastmod>
 		<image:image><image:loc>https://tiny-landlord.com/img/social.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/classic-icon-512.png</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-1.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-2.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-3.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-4.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-5.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/classic-shot-6.webp</image:loc></image:image>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/privacy/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/terms/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/tycoon/</loc>
@@ -29,24 +35,32 @@
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/tycoon/privacy/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/tycoon/terms/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/idle/</loc>
 		<lastmod>2026-12-19</lastmod>
 		<image:image><image:loc>https://tiny-landlord.com/img/social-idle.png</image:loc></image:image>
 		<image:image><image:loc>https://tiny-landlord.com/img/idle-icon-512.png</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-1.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-2.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-3.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-4.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-5.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-6.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-7.webp</image:loc></image:image>
+		<image:image><image:loc>https://tiny-landlord.com/img/idle-shot-8.webp</image:loc></image:image>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/idle/privacy/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 	<url>
 		<loc>https://tiny-landlord.com/idle/terms/</loc>
-		<lastmod>2026-12-01</lastmod>
+		<lastmod>2026-12-19</lastmod>
 	</url>
 </urlset>

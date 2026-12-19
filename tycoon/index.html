@@ -7,7 +7,7 @@
 <meta name="description" content="Start with 44 Maple and its ghost, end up owning a strange little city. Buy, build, repair and evict on a hand-drawn map while the tenants send you cards. Free on the App Store and Google Play, by eiilo games.">
 <link rel="canonical" href="https://tiny-landlord.com/tycoon/">
 <meta name="apple-itunes-app" content="app-id=6840363368">
-<meta name="theme-color" content="#221c2e">
+<meta name="theme-color" content="#f6e8d6">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/tycoon-icon-32.png">
 <link rel="apple-touch-icon" href="/img/tycoon-icon-180.png">
 <meta property="og:title" content="Tiny Landlord: Tycoon">
@@ -67,6 +67,8 @@
 	]
 }
 </script>
+<link rel="preload" href="/fonts/kenney-future.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/nav.js" defer></script>
 <script src="/lightbox.js" defer></script>
@@ -100,21 +102,24 @@
 </header>
 
 <main id="main">
-<section class="hero split" id="top-of-page">
-	<div class="inner">
-		<div>
-			<img class="icon" src="/img/tycoon-icon-180.png" alt="" width="96" height="96">
-			<p class="kicker">Out now on iOS and Android</p>
-			<h1>Tiny Landlord: Tycoon</h1>
-			<p class="lede">Start with one weird building. End up owning the city. The tenants are coming with you, and they have opinions.</p>
-			<div class="stores" id="get">
-				<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368"><img src="/img/app-store.svg" alt="Download Tiny Landlord: Tycoon on the App Store" width="120" height="40"></a>
-				<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon"><img src="/img/google-play.png" alt="Get Tiny Landlord: Tycoon on Google Play" width="270" height="80"></a>
+<section class="hero city" id="top-of-page">
+	<div class="hero-grid">
+		<div class="hero-side">
+			<div class="signboard hung">
+				<h1><span class="tiny">Tiny</span> <span class="big">Landlord<span class="vh">:</span></span> <span class="plaque">Tycoon</span></h1>
 			</div>
-			<p class="fine">Free, by eiilo games. Contains ads and optional in-app purchases. Plays offline.</p>
+			<div class="plate">
+				<p class="lede">Start with one weird building. End up owning the city. The tenants are coming with you, and they have opinions.</p>
+				<p class="out">Out now on iOS and Android</p>
+				<div class="stores" id="get">
+					<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368"><img src="/img/app-store.svg" alt="Download Tiny Landlord: Tycoon on the App Store" width="120" height="40"></a>
+					<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon"><img src="/img/google-play.png" alt="Get Tiny Landlord: Tycoon on Google Play" width="270" height="80"></a>
+				</div>
+				<p class="fine">Free, by eiilo games. Contains ads and optional in-app purchases. Plays offline.</p>
+			</div>
 		</div>
-		<figure class="hero-shot">
-			<img src="/img/tycoon-shot-1.webp" srcset="/img/tycoon-shot-1-sm.webp 360w, /img/tycoon-shot-1.webp 1080w" sizes="(min-width: 48rem) 15rem, 66vw" alt="The city map in year three of an empire: rent, reputation and the weird meter along the top, the empire's buildings lit across Old Town and the river." width="1080" height="1920">
+		<figure class="phone">
+			<img src="/img/tycoon-shot-1.webp" srcset="/img/tycoon-shot-1-sm.webp 360w, /img/tycoon-shot-1.webp 1080w" sizes="15.5rem" alt="The city map in year three of an empire: rent, reputation and the weird meter along the top, the empire's buildings lit across Old Town and the river." width="1080" height="1920">
 		</figure>
 	</div>
 </section>
@@ -126,7 +131,7 @@
 			<a href="/img/tycoon-shot-1.webp"><img src="/img/tycoon-shot-1-sm.webp" alt="The city map: your buildings light their windows as tenants move in." width="360" height="640" loading="lazy"><span>The city, two years in</span></a>
 			<a href="/img/tycoon-shot-2.webp"><img src="/img/tycoon-shot-2-sm.webp" alt="Grandma Mittens knocks with a card: swipe to answer, and the answer lands on 44 Maple." width="360" height="640" loading="lazy"><span>A tenant at the door</span></a>
 			<a href="/img/tycoon-shot-3.webp"><img src="/img/tycoon-shot-3-sm.webp" alt="Your properties: monthly net, condition and tenant mood for every building, sortable." width="360" height="640" loading="lazy"><span>The portfolio</span></a>
-			<a href="/img/tycoon-shot-4.webp"><img src="/img/tycoon-shot-4-sm.webp" alt="44 Maple Street's tenants, each with their perks, and an EVICT button beside every one." width="360" height="640" loading="lazy"><span>44 Maple's tenants</span></a>
+			<a href="/img/tycoon-shot-4.webp"><img src="/img/tycoon-shot-4-sm.webp" alt="44 Maple Street's tenants, each with their perks, and an EVICT button beside every one." width="360" height="640" loading="lazy"><span>44 Maple&rsquo;s tenants</span></a>
 			<a href="/img/tycoon-shot-5.webp"><img src="/img/tycoon-shot-5-sm.webp" alt="The Ghost of 3B answers an eviction notice: serve it anyway, or let it haunt." width="360" height="640" loading="lazy"><span>Evicting the ghost</span></a>
 			<a href="/img/tycoon-shot-6.webp"><img src="/img/tycoon-shot-6-sm.webp" alt="Victory: the mayor hands over the Key to the City, with the empire's days, peak net worth and buildings." width="360" height="640" loading="lazy"><span>Key to the City</span></a>
 			<a href="/img/tycoon-shot-7.webp"><img src="/img/tycoon-shot-7-sm.webp" alt="Choose your empire: Key to the City, Hollows Crowned, Tycoon or Survive." width="360" height="640" loading="lazy"><span>Pick how it ends</span></a>
@@ -135,34 +140,36 @@
 	</div>
 </section>
 
-<section class="section alt" id="game">
+<section class="section" id="game">
 	<div class="inner">
-		<h2>One building was never going to be enough</h2>
-		<p>Tiny Landlord: Tycoon is a real-time property sim on a hand-drawn city map. You start with 44 Maple, the old building with the old tenants, and grow it into an empire: buy distressed listings and empty lots, build, repair, set the rents, hire the cast as staff and keep the bank happy. Pause any time, or run the city at 1x, 2x or 4x.</p>
-		<p>Every few weeks of city time the clock stops and a card slides in, from a deck of over 1,500. The ghost in 3B, a citywide rent strike, a developer who looks exhausted while his block looks rested. Swipe, and the answer lands on the building it came from.</p>
+		<div class="panel">
+			<h2>One building was never going to be enough</h2>
+			<p>Tiny Landlord: Tycoon is a real-time property sim on a hand-drawn city map. You start with 44 Maple, the old building with the old tenants, and grow it into an empire: buy distressed listings and empty lots, build, repair, set the rents, hire the cast as staff and keep the bank happy. Pause any time, or run the city at 1x, 2x or 4x.</p>
+			<p>Every few weeks of city time the clock stops and a card slides in, from a deck of over 1,500. The ghost in 3B, a citywide rent strike, a developer who looks exhausted while his block looks rested. Swipe, and the answer lands on the building it came from.</p>
+		</div>
 	</div>
 </section>
 
 <section class="section" id="city">
-	<div class="inner">
+	<div class="inner wide">
 		<h2>A strange little city</h2>
-		<ul class="stats">
-			<li><b>The map</b>Named streets, a river with bridges, the Docks&rsquo; piers, a rail station and a cemetery in the Hollows. Tap a lot to see what ails it.</li>
-			<li><b>The money</b>Rent comes in daily, buildings wear down, and the bank offers a credit line. Past the limit, the bank has keys.</li>
-			<li><b>The staff</b>Stan the Super fixes things, Madame Pigeon fills rooms, Unit-7 keeps the books and Dr. Fang argues in night court.</li>
-			<li><b>The weird</b>Seven districts, each with its own taste for it. The Hollows love it. Uptown does not. Too much, and a building stops being yours.</li>
+		<ul class="rows two">
+			<li><img class="face" src="/img/portraits/city.png" alt="" width="32" height="32" loading="lazy"><div><h3>The map</h3><p>Named streets, a river with bridges, the Docks&rsquo; piers, a rail station and a cemetery in the Hollows. Tap a lot to see what ails it.</p></div></li>
+			<li><img class="face" src="/img/portraits/building.png" alt="" width="32" height="32" loading="lazy"><div><h3>The money</h3><p>Rent comes in daily, buildings wear down, and the bank offers a credit line. Past the limit, the bank has keys.</p></div></li>
+			<li><img class="face" src="/img/portraits/stan_super.png" alt="" width="32" height="32" loading="lazy"><div><h3>The staff</h3><p>Stan the Super fixes things, Madame Pigeon fills rooms, Unit-7 keeps the books and Dr. Fang argues in night court.</p></div></li>
+			<li><img class="face" src="/img/portraits/basement_thing.png" alt="" width="32" height="32" loading="lazy"><div><h3>The weird</h3><p>Seven districts, each with its own taste for it. The Hollows love it. Uptown does not. Too much, and a building stops being yours.</p></div></li>
 		</ul>
 	</div>
 </section>
 
-<section class="section alt" id="daily">
-	<div class="inner">
+<section class="section" id="daily">
+	<div class="inner wide">
 		<h2>Something new every day</h2>
-		<ul class="stats">
-			<li><b>Daily challenge</b>One year in the same city for everyone that day, with a twist or two: a boom district, a lean start, a weird year. Bronze, silver or gold, and a leaderboard for the day.</li>
-			<li><b>Daily tasks</b>Three small jobs inside your empire. Finish all three for a cash bonus that grows with your streak.</li>
-			<li><b>City events</b>A heatwave, a flood, a street festival, a market crash, the pigeon migration. Each arrives with a card and weeks to ride it out.</li>
-			<li><b>Seasons</b>Halloween in the Hollows, Winter Lights and the Spring Fair each bring their own city event, and on Android the app icon on your home screen dresses up for them.</li>
+		<ul class="rows two">
+			<li><img class="face" src="/img/portraits/seasons.png" alt="" width="32" height="32" loading="lazy"><div><h3>Daily challenge</h3><p>One year in the same city for everyone that day, with a twist or two: a boom district, a lean start, a weird year. Bronze, silver or gold, and a leaderboard for the day.</p></div></li>
+			<li><img class="face" src="/img/portraits/ricky.png" alt="" width="32" height="32" loading="lazy"><div><h3>Daily tasks</h3><p>Three small jobs inside your empire. Finish all three for a cash bonus that grows with your streak.</p></div></li>
+			<li><img class="face" src="/img/portraits/neighborhood.png" alt="" width="32" height="32" loading="lazy"><div><h3>City events</h3><p>A heatwave, a flood, a street festival, a market crash, the pigeon migration. Each arrives with a card and weeks to ride it out.</p></div></li>
+			<li><img class="face icon" src="/img/tycoon-icon-halloween.png" alt="" width="180" height="180" loading="lazy"><div><h3>Seasons</h3><p>Halloween in the Hollows, Winter Lights and the Spring Fair each bring their own city event, and on Android the app icon on your home screen dresses up for them.</p></div></li>
 		</ul>
 	</div>
 </section>
@@ -170,46 +177,52 @@
 <section class="section" id="endings">
 	<div class="inner">
 		<h2>Pick how it ends</h2>
-		<p>Every empire starts by choosing a path:</p>
-		<ul class="stats">
-			<li><b>Key to the City</b>Two properties in every district and a good name. The mayor brings a key the size of an oar.</li>
-			<li><b>Hollows Crowned</b>Every lot in the Hollows, and enough weird to please them. Every lantern turns toward you.</li>
-			<li><b>Tycoon</b>A net worth of a million and a half. No ceremony. You just know.</li>
-			<li><b>Survive</b>No finish line. Your longest run is the record.</li>
+		<p class="intro">Every empire starts by choosing a path:</p>
+		<ul class="rows">
+			<li><span class="medal" data-stat="rep" style="--v:100" aria-hidden="true"></span><div><h3>Key to the City</h3><p>Two properties in every district and a good name. The mayor brings a key the size of an oar.</p></div></li>
+			<li><span class="medal" data-stat="weird" style="--v:100" aria-hidden="true"></span><div><h3>Hollows Crowned</h3><p>Every lot in the Hollows, and enough weird to please them. Every lantern turns toward you.</p></div></li>
+			<li><span class="medal" data-stat="cash" style="--v:100" aria-hidden="true"></span><div><h3>Tycoon</h3><p>A net worth of a million and a half. No ceremony. You just know.</p></div></li>
+			<li><span class="medal" data-stat="home" style="--v:100" aria-hidden="true"></span><div><h3>Survive</h3><p>No finish line. Your longest run is the record.</p></div></li>
 		</ul>
-		<p>And four ways to lose it all: foreclosed by the bank, a tenant revolt, condemned by the city, or the weird simply wins. Each one warns you first, with a countdown and a card. Every ending has its own illustrated scene, and some tenants have endings of their own.</p>
-		<p>You can evict a tenant, too. It takes a month or two, the whole street hears about it, and a lawyer, Ricky&rsquo;s union or a notary from below may take you to court. Settle, or fight.</p>
+		<div class="panel after">
+			<p>And four ways to lose it all: foreclosed by the bank, a tenant revolt, condemned by the city, or the weird simply wins. Each one warns you first, with a countdown and a card. Every ending has its own illustrated scene, and some tenants have endings of their own.</p>
+			<p>You can evict a tenant, too. It takes a month or two, the whole street hears about it, and a lawyer, Ricky&rsquo;s union or a notary from below may take you to court. Settle, or fight.</p>
+		</div>
 	</div>
 </section>
 
-<section class="section alt" id="free">
-	<div class="inner">
-		<h2>Free, and fair about it</h2>
-		<ul class="stats">
-			<li><b>The ads</b>A banner on the menus, never over the city. A full-screen ad now and then at a natural break. One optional video per empire buys a bank bailout.</li>
-			<li><b>The store</b>Remove Ads, the Tycoon Pass (a free hire, a bigger office and $5,000 more for every new empire), investor packs, and three city themes: Night City, Winter City and Hollows Glow.</li>
-			<li><b>Fair scores</b>Investor money never counts toward the Best net worth leaderboard, and the daily challenge ignores both investor money and the Tycoon Pass.</li>
-			<li><b>Your empire, kept</b>Saved after every card and every action, with three save slots (four with the Tycoon Pass). No account, no sign-up, and it plays offline.</li>
-		</ul>
+<section class="section" id="free">
+	<div class="inner wide">
+		<div class="panel">
+			<h2>Free, and fair about it</h2>
+			<ul class="ledger two">
+				<li><h3>The ads</h3><p>A banner on the menus, never over the city. A full-screen ad now and then at a natural break. One optional video per empire buys a bank bailout.</p></li>
+				<li><h3>The store</h3><p>Remove Ads, the Tycoon Pass (a free hire, a bigger office and $5,000 more for every new empire), investor packs, and three city themes: Night City, Winter City and Hollows Glow.</p></li>
+				<li><h3>Fair scores</h3><p>Investor money never counts toward the Best net worth leaderboard, and the daily challenge ignores both investor money and the Tycoon Pass.</p></li>
+				<li><h3>Your empire, kept</h3><p>Saved after every card and every action, with three save slots (four with the Tycoon Pass). No account, no sign-up, and it plays offline.</p></li>
+			</ul>
+		</div>
 	</div>
 </section>
 
 <section class="section" id="about">
 	<div class="inner">
-		<h2>About</h2>
-		<p>Tiny Landlord: Tycoon is made by eiilo, a small independent studio, in Godot, with the cast and cards of <a href="/">Tiny Landlord</a>. It is free on the App Store and Google Play, with two leaderboards (Best net worth and the Daily challenge) and 27 achievements through Game Center on iPhone and iPad and Google Play Games on Android. How the app handles data is in its <a href="/tycoon/privacy/">privacy policy</a>.</p>
-		<p>Found a bug, or got a district idea? Write to <a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>.</p>
-		<div class="stores">
-			<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368"><img src="/img/app-store.svg" alt="Download Tiny Landlord: Tycoon on the App Store" width="120" height="40" loading="lazy"></a>
-			<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon"><img src="/img/google-play.png" alt="Get Tiny Landlord: Tycoon on Google Play" width="270" height="80" loading="lazy"></a>
+		<div class="panel">
+			<h2>About</h2>
+			<p>Tiny Landlord: Tycoon is made by eiilo, a small independent studio, in Godot, with the cast and cards of <a href="/">Tiny Landlord</a>. It is free on the App Store and Google Play, with two leaderboards (Best net worth and the Daily challenge) and 27 achievements through Game Center on iPhone and iPad and Google Play Games on Android. How the app handles data is in its <a href="/tycoon/privacy/">privacy policy</a>.</p>
+			<p>Found a bug, or got a district idea? Write to <a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>.</p>
+			<div class="stores">
+				<a class="store-badge" href="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368"><img src="/img/app-store.svg" alt="Download Tiny Landlord: Tycoon on the App Store" width="120" height="40" loading="lazy"></a>
+				<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon"><img src="/img/google-play.png" alt="Get Tiny Landlord: Tycoon on Google Play" width="270" height="80" loading="lazy"></a>
+			</div>
 		</div>
 	</div>
 </section>
 
-<section class="section alt" id="games">
+<section class="section" id="games">
 	<div class="inner">
 		<h2>The Tiny Landlord games</h2>
-		<p>Same building, same tenants, three ways to be their landlord.</p>
+		<p class="intro">Same building, same tenants, three ways to be their landlord.</p>
 		<ul class="family">
 			<li><a class="fam" href="/"><img src="/img/classic-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tiny Landlord</b><small>The original. One building, one swipe at a time.</small></span></a><a class="get" href="/#get" data-ios="https://apps.apple.com/app/tiny-landlord/id6840363268" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord" aria-label="Get Tiny Landlord">Get it</a></li>
 			<li><a class="fam" href="/tycoon/" aria-current="page"><img src="/img/tycoon-icon-180.png" alt="" width="56" height="56" loading="lazy"><span><b>Tycoon</b><small>Start with 44 Maple, end up owning a strange little city.</small><span class="here">You are here</span></span></a><a class="get" href="#get" data-ios="https://apps.apple.com/app/tiny-landlord-tycoon/id6840363368" data-android="https://play.google.com/store/apps/details?id=com.eiilo.games.tinylandlord.tycoon" aria-label="Get Tiny Landlord: Tycoon">Get it</a></li>
@@ -267,7 +280,7 @@
 				<a href="mailto:hello@tiny-landlord.com">hello@tiny-landlord.com</a>
 			</div>
 		</div>
-		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+		<p class="legal"><span>Tiny Landlord by eiilo games, 2026</span> <a href="#top">Back to the top</a> <span class="tm">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span> <span class="tm">Set in Kenney Future by Kenney and Atkinson Hyperlegible by Braille Institute of America. <a href="/fonts/README.txt">Font credits and licences</a></span></p>
 	</div>
 </footer>
 </body>
